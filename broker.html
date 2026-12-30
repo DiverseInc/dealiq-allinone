@@ -293,7 +293,7 @@ function showUpgradeModal(){
 function activateLicense(){
     const key=prompt('Enter your license key:');
     if(!key)return;
-    // In production, validate with Stripe API
+    // Validate the license key format locally (dip_ = DealIQ Pro)
     if(key.startsWith('dip_')){
         setSubscription({plan:'dealiq',licenseKey:key,activatedAt:new Date().toISOString()});
         showToast('License activated! DealIQ Pro features unlocked.','success');

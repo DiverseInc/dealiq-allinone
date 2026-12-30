@@ -58,7 +58,7 @@
 - ✅ SMS Templates (3)
 - ✅ Email Templates (3)
 
-### Enterprise
+### Also Included
 - ✅ Team Management
 - ✅ Analytics Dashboard
 - ✅ API Access
@@ -69,15 +69,15 @@
 
 | Plan | Price | Features |
 |------|-------|----------|
-| **Free** | $0 | 6 calculators, forms, buyer list, basic CRM |
-| **Pro** | $29/mo | All 13 calculators, unlimited AI, team (5 users), analytics |
-| **Enterprise** | $99/mo | Unlimited users, API, custom domain, dedicated support |
+| **DealIQ Pro** | $39 one-time | Everything: CRM, pipeline, 23 AI generators, 13 calculators, 9 forms, goal tracking and reporting |
+
+Sold on Gumroad: https://diverseinc.gumroad.com/l/askpn — one-time purchase, you own the file, no subscription and no limits.
 
 ## 🛠️ Tech Stack
 
 - **Frontend:** Single-page HTML/CSS/JS
 - **Hosting:** Vercel (free tier)
-- **Payments:** Stripe
+- **Payments:** Gumroad
 - **Storage:** localStorage + IndexedDB
 - **Charts:** Chart.js
 - **Analytics:** Plausible
@@ -116,18 +116,11 @@ Add this CNAME record at your registrar:
 |------|------|-------|
 | CNAME | `dealiq` | `cname.vercel-dns.com` |
 
-## 💳 Stripe Setup
+## 💳 Gumroad Setup
 
-1. Create account at https://stripe.com
-2. Get API keys from Dashboard → Developers → API Keys
-3. Create products:
-   - Pro Plan: $29/mo recurring
-   - Enterprise Plan: $99/mo recurring
-4. Add to Vercel:
-   ```bash
-   vercel env add STRIPE_SECRET_KEY
-   ```
-5. Update `api/checkout.js` with your Price IDs
+1. Open the product at https://diverseinc.gumroad.com/l/askpn
+2. Price: $39 — one-time, no subscription, no annual plan
+3. The landing page and the app both link buyers straight to that Gumroad product
 
 ## 📁 Project Structure
 
@@ -152,7 +145,7 @@ dealiq-allinone/
 ├── manifest.json         # PWA manifest
 ├── vercel.json           # Vercel config
 ├── api/
-│   └── checkout.js       # Stripe checkout
+│   └── checkout.js       # legacy checkout proxy
 └── package.json          # Dependencies
 ```
 
@@ -160,23 +153,18 @@ dealiq-allinone/
 
 ### Revenue Streams
 
-1. **SaaS Subscriptions** (Primary)
-   - Free → Pro → Enterprise
-   - Monthly recurring revenue
+1. **One-time sales** (Primary)
+   - $39 one-time payment on Gumroad
+   - No subscription, no tiers, no usage limits
 
-2. **Lifetime Deals** (Launch)
-   - $99 one-time payment
-   - Good for initial cash flow
-
-3. **Affiliate Marketing**
+2. **Affiliate Marketing**
    - Real estate tools
    - Software recommendations
    - Hardware (OBD scanners, etc.)
 
-4. **White-Label Licensing**
-   - Sell to brokerages
-   - Custom branding
-   - Per-seat pricing
+4. **White-Label Branding**
+   - The app includes a white-label setting
+   - You own the file you brand
 
 ### Customer Acquisition
 
@@ -193,8 +181,7 @@ dealiq-allinone/
 |--------|--------|---------|
 | Signups | 100/week | |
 | Conversion Rate | 5% | |
-| MRR | $1,000 | |
-| Churn Rate | <5% | |
+| One-time sales revenue | $1,000 | |
 | NPS | >50 | |
 
 ## 📄 Legal
