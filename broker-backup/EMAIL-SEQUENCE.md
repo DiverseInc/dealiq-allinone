@@ -28,7 +28,7 @@ Your free plan includes:
 ✅ Mortgage calculator
 ✅ Calendar & docs
 
-Upgrade anytime for unlimited access.
+Everything is included in the one-time purchase.
 
 Questions? Reply to this email — I read every one.
 
@@ -36,7 +36,7 @@ Best,
 Anthony Watson
 Founder, DealIQ Pro
 
-P.S. Use code PH3FREE at checkout for 3 months free on Pro plan.
+P.S. DealIQ Pro is a one-time $39 purchase on Gumroad — there is no subscription and no promo code.
 ```
 
 ---
@@ -92,7 +92,7 @@ If you're hitting the free plan limits (5 AI generations/month), here's what Pro
 
 And here's a special offer just for you:
 
-🎁 Use code PH3FREE at checkout for 3 months free on Pro plan
+🎁 DealIQ Pro is $39 once on Gumroad — one payment, you own the file, no subscription.
 
 That's $87 value — free.
 
@@ -156,7 +156,7 @@ Want similar results? Here's how to get started:
 3. Use AI generators for content
 4. Track everything in the dashboard
 
-Upgrade for unlimited access: Use code PH3FREE at checkout.
+Get the full platform: one-time $39 purchase at https://diverseinc.gumroad.com/l/askpn
 
 Best,
 Anthony

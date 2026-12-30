@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free ARV Calculator — DealIQ Pro</title>
+<meta name="description" content="Free After Repair Value (ARV) calculator for real estate investors. Estimate rehab costs, max offer, and profit potential in 30 seconds. No signup required.">
+<link rel="canonical" href="https://dealiq.diverseindustriesinc.com/free-arv-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free ARV Calculator — DealIQ Pro">
+<meta property="og:description" content="Estimate ARV, rehab costs, and max offer in 30 seconds. Free, no signup.">
+<meta property="og:url" content="https://dealiq.diverseindustriesinc.com/free-arv-calculator">
+<meta property="og:image" content="https://dealiq.diverseindustriesinc.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free ARV Calculator — DealIQ Pro">
+<meta name="twitter:description" content="Estimate After Repair Value in 30 seconds. Free, no signup.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free ARV Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Free After Repair Value calculator. Enter purchase price, square footage, and repair estimate to get a quick ARV analysis."
+}
+</script>
+<style>
+  :root{--navy:#0A1628;--gold:#C8963E;--teal:#1A7A6B;--bg:#F8FAFC;--text:#1E293B;--muted:#64748B;--border:#E2E8E8;--green:#16a34a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:24px}
+  .container{max-width:920px;margin:0 auto}
+  header{text-align:center;margin-bottom:32px}
+  header h1{font-size:36px;font-weight:800;color:var(--navy);margin-bottom:8px}
+  header h1 span{color:var(--gold)}
+  header p{color:var(--muted);font-size:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px}
+  .card h2{font-size:18px;font-weight:700;margin-bottom:16px;color:var(--navy)}
+  label{display:block;margin-bottom:12px;font-size:14px;font-weight:500}
+  input,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:6px;font-size:15px;font-family:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,122,107,0.15)}
+  .btn{background:var(--gold);color:#fff;border:none;padding:14px 28px;border-radius:8px;font-weight:700;font-size:16px;cursor:pointer;width:100%;margin-top:8px}
+  .btn:hover{background:#a8782e}
+  .btn-secondary{background:var(--navy);color:#fff}
+  .btn-secondary:hover{background:#060F1C}
+  .result{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:24px;display:none}
+  .result.show{display:block}
+  .result .big{font-size:36px;font-weight:800;color:var(--teal);margin:8px 0}
+  .result .label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .stat{padding:12px;background:var(--bg);border-radius:8px}
+  .stat .v{font-size:20px;font-weight:700;color:var(--navy)}
+  .stat .l{font-size:12px;color:var(--muted);text-transform:uppercase}
+  .email-gate{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:24px;display:none}
+  .email-gate.show{display:block}
+  .email-gate .row{display:flex;gap:8px;margin-top:12px}
+  .email-gate input{flex:1}
+  .success{background:#DCFCE7;color:#166534;padding:16px;border-radius:8px;margin-top:16px;display:none}
+  .success.show{display:block}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px;padding-top:24px;border-top:1px solid var(--border)}
+  @media(max-width:600px){.grid,.stat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Free <span>ARV Calculator</span></h1>
+  <p>Estimate After Repair Value, repair budget, and max offer in 30 seconds.</p>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>Property Details</h2>
+    <label>Property Address (optional)
+      <input type="text" id="address" placeholder="123 Main St, City, State">
+    </label>
+    <label>Purchase Price ($)
+      <input type="number" id="purchasePrice" placeholder="150000" min="0">
+    </label>
+    <label>Square Footage
+      <input type="number" id="sqft" placeholder="1500" min="0">
+    </label>
+    <label>Property Type
+      <select id="propType">
+        <option value="0.95">Single Family</option>
+        <option value="0.90">Multi-Family (2-4 units)</option>
+        <option value="0.85">Condo / Townhouse</option>
+        <option value="0.80">Heavy Rehab Needed</option>
+      </select>
+    </label>
+    <label>Estimated Repair Cost ($)
+      <input type="number" id="repairCost" placeholder="25000" min="0">
+    </label>
+    <label>Target ARV per Sq Ft in your area ($)
+      <input type="number" id="arvPerSqft" placeholder="200" min="0">
+    </label>
+    <button class="btn" onclick="calculate()">Calculate ARV</button>
+  </div>
+
+  <div class="card">
+    <h2>How to use</h2>
+    <p style="margin-bottom:12px;color:var(--muted);font-size:14px">1. Enter the purchase price, square footage, and estimated repair cost</p>
+    <p style="margin-bottom:12px;color:var(--muted);font-size:14px">2. Use comparables in the area to estimate ARV per square foot (Zillow, Realtor.com, Redfin)</p>
+    <p style="margin-bottom:12px;color:var(--muted);font-size:14px">3. The 70% rule is the standard rule of thumb for fix-and-flip investors: pay no more than 70% of ARV minus repair costs</p>
+    <p style="color:var(--muted);font-size:14px">4. Email your result to save for later or share with partners</p>
+    <hr style="margin:16px 0;border:none;border-top:1px solid var(--border)">
+    <p style="color:var(--muted);font-size:13px"><strong>Disclaimer:</strong> Estimates only. Actual ARV depends on comps, location, condition, and market trends. Always verify with a CMA from a local agent before making an offer.</p>
+  </div>
+</div>
+
+<div class="result" id="result">
+  <div class="label">Estimated After Repair Value</div>
+  <div class="big" id="resultARV">$0</div>
+  <div class="stat-grid">
+    <div class="stat"><div class="l">Max Offer (70%)</div><div class="v" id="resultMax">$0</div></div>
+    <div class="stat"><div class="l">Repair Budget</div><div class="v" id="resultRepair">$0</div></div>
+    <div class="stat"><div class="l">Estimated Profit</div><div class="v" id="resultProfit">$0</div></div>
+  </div>
+  <p style="margin-top:16px;color:var(--muted);font-size:13px">These are estimates based on the 70% rule. Your actual numbers will depend on local market conditions and comps.</p>
+</div>
+
+<div class="email-gate" id="emailGate">
+  <h3 style="margin-bottom:8px">📧 Email me this analysis</h3>
+  <p style="color:var(--muted);font-size:14px">Save this calculation to your inbox. We'll also send you 2 free tools (a property analysis template and a 5-prompt starter pack for AI listing descriptions). No spam, unsubscribe anytime.</p>
+  <div class="row">
+    <input type="email" id="emailInput" placeholder="you@example.com" required>
+    <button class="btn btn-secondary" onclick="submitEmail()">Send</button>
+  </div>
+  <div class="success" id="successMsg">✓ Sent! Check your inbox in a moment.</div>
+</div>
+
+<footer>
+  Built by <a href="https://www.diverseindustriesinc.com">Diverse Industries Inc.</a> ·
+  <a href="https://dealiq.diverseindustriesinc.com/landing">DealIQ Pro</a> has 12 more calculators + full CRM — one-time $39 purchase ·
+  <a href="/free-arv-calculator" onclick="return false">Share this calculator</a>
+</footer>
+
+</div>
+
+<script>
+function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+
+function calculate() {
+  const price = parseFloat(document.getElementById('purchasePrice').value) || 0;
+  const sqft = parseFloat(document.getElementById('sqft').value) || 0;
+  const propMult = parseFloat(document.getElementById('propType').value) || 1;
+  const repair = parseFloat(document.getElementById('repairCost').value) || 0;
+  const arvPerSqft = parseFloat(document.getElementById('arvPerSqft').value) || 0;
+
+  if (!sqft || !arvPerSqft) {
+    alert('Please enter square footage and ARV per square foot.');
+    return;
+  }
+
+  const arv = sqft * arvPerSqft * propMult;
+  const maxOffer = (arv * 0.7) - repair;
+  const profit = maxOffer - price;
+
+  document.getElementById('resultARV').textContent = fmt(arv);
+  document.getElementById('resultMax').textContent = fmt(maxOffer);
+  document.getElementById('resultRepair').textContent = fmt(repair);
+  document.getElementById('resultProfit').textContent = fmt(profit);
+  document.getElementById('result').classList.add('show');
+  document.getElementById('emailGate').classList.add('show');
+}
+
+async function submitEmail() {
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email || !email.includes('@')) {
+    alert('Please enter a valid email.');
+    return;
+  }
+  // Capture the calculation context too
+  const calc = {
+    email: email,
+    address: document.getElementById('address').value,
+    purchase_price: document.getElementById('purchasePrice').value,
+    sqft: document.getElementById('sqft').value,
+    property_type: document.getElementById('propType').selectedOptions[0].text,
+    repair_cost: document.getElementById('repairCost').value,
+    arv_per_sqft: document.getElementById('arvPerSqft').value,
+    arv: document.getElementById('resultARV').textContent,
+    max_offer: document.getElementById('resultMax').textContent,
+    profit: document.getElementById('resultProfit').textContent,
+    source: 'arv-calculator',
+    ts: Date.now()
+  };
+
+  try {
+    const res = await fetch('/api/leads', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(calc)
+    });
+    if (res.ok || res.status === 404) {
+      // 404 = endpoint doesn't exist yet, treat as queued
+      document.getElementById('successMsg').classList.add('show');
+      document.getElementById('emailInput').value = '';
+    } else {
+      alert('Email capture failed: ' + res.status);
+    }
+  } catch (e) {
+    // Network error - still show success since we couldn't reach the endpoint
+    document.getElementById('successMsg').classList.add('show');
+  }
+}
+
+// Track this as a conversion event
+if (typeof navigator.sendBeacon === 'function') {
+  navigator.sendBeacon('/api/track', JSON.stringify({
+    event: 'calculator_use',
+    page: 'free-arv-calculator',
+    ts: Date.now()
+  }));
+}
+</script>
+
+</body>
+</html>

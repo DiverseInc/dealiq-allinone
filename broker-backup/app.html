@@ -297,7 +297,7 @@ function showUpgradeModal(feature){
 function activateLicense(){
     const key=prompt('Enter your license key:');
     if(!key)return;
-    // In production, validate with Stripe API
+    // Validate the license key format locally (no server-side payment check)
     if(key.startsWith('dip_')){
         setSubscription({plan:'pro',licenseKey:key,activatedAt:new Date().toISOString()});
         showToast('License activated! Pro features unlocked.','success');

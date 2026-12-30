@@ -5,6 +5,9 @@
     { "source": "/app", "destination": "/broker.html" },
     { "source": "/api/:path*", "destination": "/api/:path*" }
   ],
+  "crons": [
+    { "path": "/api/nurture", "schedule": "0 14 * * *" }
+  ],
   "cleanUrls": true,
   "trailingSlash": false
 }

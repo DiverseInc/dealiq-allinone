@@ -123,14 +123,13 @@ I built DealIQ Pro, an all-in-one platform for real estate brokers and mortgage 
 **Tech stack:**
 • Single-page HTML/CSS/JS app
 • Deployed on Vercel
-• Stripe for payments
+• Gumroad for payments (diverseinc.gumroad.com/l/askpn)
 • localStorage + IndexedDB for data
 • Chart.js for analytics
 
 **Pricing:**
 • Free tier available
-• Pro: $29/mo
-• Enterprise: $99/mo
+• DealIQ Pro: $39 one-time
 
 Looking for feedback from the community. What would you add or change?
 
@@ -306,13 +305,12 @@ One platform that does everything:
 **Tech stack:**
 • Single-page HTML/CSS/JS
 • Deployed on Vercel (free tier)
-• Stripe for payments
+• Gumroad for payments (diverseinc.gumroad.com/l/askpn)
 • localStorage + IndexedDB
 
 **Pricing:**
 • Free tier available
-• Pro: $29/mo
-• Enterprise: $99/mo
+• DealIQ Pro: $39 one-time
 
 **What I learned:**
 1. Build the MVP fast — I went from idea to live in days
@@ -383,7 +381,7 @@ Thanks for checking out DealIQ Pro! I saw your comment on [Platform].
 
 I'd love to hear what you think — is there a specific feature you'd like to see added?
 
-If you're interested, I can set you up with a free Pro account for 30 days to test it with your real deals.
+If you're interested, DealIQ Pro is a one-time $39 purchase on Gumroad — one payment and you own the file: https://diverseinc.gumroad.com/l/askpn
 
 Let me know!
 
