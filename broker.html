@@ -424,7 +424,7 @@ function renderRateSheet(){
     const rates=[{type:'Conventional',r15:'5.75',r20:'6.10',r30:'6.42'},{type:'FHA',r15:'5.50',r20:'5.85',r30:'6.15'}];
     return `<h2>Rate Sheet</h2><p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Sample rates for your own reference — always confirm current rates with your lender before quoting a client.</p><table><thead><tr><th>Type</th><th>15yr</th><th>20yr</th><th>30yr</th></tr></thead><tbody>${rates.map(r=>`<tr><td>${r.type}</td><td>${r.r15}%</td><td>${r.r20}%</td><td>${r.r30}%</td></tr>`).join('')}</tbody></table>`;
 }
-function renderPreQual(){return `<h2>Pre-Qualification</h2><div id="pq-step-1"><input id="pq-income" placeholder="Annual Income"><button id="pq-next-1">Next</button></div><div id="pq-step-2" style="display:none;"><input id="pq-debts" placeholder="Monthly Debts"><button id="pq-back-2">Back</button><button id="pq-next-2">Calculate</button></div><div id="pq-step-3" style="display:none;"><div id="pq-results"></div><button id="pq-save-btn">Save Lead</button></div>`;}
+function renderPreQual(){return `<h2>Pre-Qualification</h2><div id="pq-step-1"><input id="pq-income" placeholder="Annual Income"><button id="pq-next-1">Next</button></div><div id="pq-step-2" style="display:none;"><input id="pq-debts" placeholder="Monthly Debts"><button id="pq-back-2">Back</button><button id="pq-next-2">Calculate</button></div><div id="pq-step-3" style="display:none;"><div id="pq-results"></div><button id="pq-copy-btn">Copy Result</button></div>`;}
 function renderLenders(){
     return `<h2>Lenders</h2><button class="btn btn-primary" id="add-lender-btn">Add Lender</button>
     <table><thead><tr><th>Name</th><th>Contact</th><th>Programs</th><th></th></tr></thead><tbody>${appData.lenders.map(l=>`<tr><td>${l.name}</td><td>${l.contact}</td><td>${l.programs}</td><td><button class="btn btn-sm btn-danger delete-lender" data-id="${l.id}">Del</button></td></tr>`).join('')}</tbody></table>`;
@@ -467,7 +467,7 @@ async function addDocument(file){
 
 function renderReferrals(){
     return `<h2>Referrals</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
-        <div class="card"><h4>Refer Out</h4><select id="ref-client"><option>Select client...</option>${appData.contacts.map(c=>`<option>${c.name}</option>`).join('')}</select><select id="ref-type"><option>RE→Mortgage</option></select><input id="ref-note" placeholder="Note"><button class="btn btn-accent" id="send-referral-btn">Send</button></div>
+        <div class="card"><h4>Refer Out</h4><select id="ref-client"><option>Select client...</option>${appData.contacts.map(c=>`<option>${c.name}</option>`).join('')}</select><select id="ref-type"><option>RE→Mortgage</option></select><input id="ref-note" placeholder="Note"><button class="btn btn-accent" id="send-referral-btn">Log Referral</button><p style="font-size:12px;color:var(--muted);margin-top:8px;">Records the referral in your browser — DealIQ Pro does not send email.</p></div>
         <div class="card"><h4>Refer In</h4>${appData.referrals.filter(r=>r.direction==='in').map(r=>`<p>${r.client} - ${r.status}</p>`).join('')}</div>
     </div>`;
 }
@@ -845,7 +845,7 @@ function renderTeamManagement(){
         </div>
         <div class="card">
             <h4>Permissions</h4>
-            <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Control what each role can access.</p>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">These roles are predefined — each team member is assigned one of them.</p>
             <div style="display:flex;flex-direction:column;gap:8px;">
                 <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" checked disabled> <strong>Admin:</strong> Full access</label>
                 <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" checked disabled> <strong>Agent:</strong> Deals, Clients, Calendar, Templates</label>
@@ -928,7 +928,7 @@ function renderAPIIntegrations(){
             </div>
             <h4>Endpoints</h4>
             <div style="font-size:13px;font-family:monospace;background:var(--bg);padding:12px;border-radius:8px;">
-                <p>No hosted API endpoints. DealIQ Pro is a single HTML file that runs on your own device — use the built-in CSV and JSON export to move your data.</p>
+                <p>No hosted API endpoints. DealIQ Pro is a single HTML file that runs on your own device — use the built-in JSON export (top bar → Export) to move your data.</p>
             </div>
         </div>
         <div class="card">
@@ -942,10 +942,11 @@ function renderAPIIntegrations(){
     </div>
     <div class="card" style="margin-top:16px;">
         <h4>Webhooks</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Webhooks are saved locally as a list of URLs and events. DealIQ Pro makes no outbound requests, so a saved webhook is never called — use it as a reference for a server you build yourself.</p>
         <button class="btn btn-sm btn-primary" id="add-webhook-btn" style="margin-bottom:12px;">+ Add Webhook</button>
         <table style="width:100%;border-collapse:collapse;">
             <thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border);">URL</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border);">Event</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border);">Status</th></tr></thead>
-            <tbody>${webhooks.map(w=>`<tr><td style="padding:8px;font-family:monospace;font-size:12px;">${w.url}</td><td style="padding:8px;">${w.event}</td><td style="padding:8px;"><span class="badge badge-green">Active</span></td></tr>`).join('')}</tbody>
+            <tbody>${webhooks.map(w=>`<tr><td style="padding:8px;font-family:monospace;font-size:12px;">${w.url}</td><td style="padding:8px;">${w.event}</td><td style="padding:8px;"><span class="badge badge-navy">Saved</span></td></tr>`).join('')}</tbody>
         </table>
         ${!webhooks.length?'<div class="empty-state">No webhooks configured.</div>':''}
     </div>`;
@@ -958,7 +959,8 @@ function renderCustomWorkflows(){
     return `<h2>Custom Workflows</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
         <div class="card">
-            <h4>Automated Workflows</h4>
+            <h4>Workflow Presets</h4>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">A workflow saves a trigger and an action in your browser. DealIQ Pro does not run them — nothing is sent, scheduled, or notified automatically.</p>
             <button class="btn btn-sm btn-primary" id="add-workflow-btn" style="margin-bottom:12px;">+ Create Workflow</button>
             <div style="display:flex;flex-direction:column;gap:12px;">
                 ${workflows.map(w=>`<div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
@@ -974,7 +976,7 @@ function renderCustomWorkflows(){
                         <button class="btn btn-sm btn-danger remove-workflow" data-id="${w.id}">Delete</button>
                     </div>
                 </div>`).join('')}
-                ${!workflows.length?'<div class="empty-state">No workflows yet. Create one to automate your tasks.</div>':''}
+                ${!workflows.length?'<div class="empty-state">No workflows yet. Create one to save a trigger and an action.</div>':''}
             </div>
         </div>
         <div class="card">
@@ -993,19 +995,20 @@ function renderCustomWorkflows(){
         </div>
     </div>
     <div class="card" style="margin-top:16px;">
-        <h4>Quick Workflow Templates</h4>
+        <h4>Workflow Starters</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Each button adds a saved workflow record to the list above. They are planning shortcuts — DealIQ Pro never sends an email, notifies your team, or generates a report on its own.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
             <button class="btn btn-secondary" style="text-align:left;padding:12px;" onclick="createWorkflow('New Lead Follow-up','deal_created','send_email')">
-                <strong>New Lead Follow-up</strong><br><span style="font-size:11px;color:var(--muted);">Auto-send intro email when deal is created</span>
+                <strong>New Lead Follow-up</strong><br><span style="font-size:11px;color:var(--muted);">Saves a "deal created → send email" pair</span>
             </button>
             <button class="btn btn-secondary" style="text-align:left;padding:12px;" onclick="createWorkflow('Stage Change Alert','deal_stage_changed','notify_team')">
-                <strong>Stage Change Alert</strong><br><span style="font-size:11px;color:var(--muted);">Notify team when deal moves stages</span>
+                <strong>Stage Change Alert</strong><br><span style="font-size:11px;color:var(--muted);">Saves a "stage changed → notify team" pair</span>
             </button>
             <button class="btn btn-secondary" style="text-align:left;padding:12px;" onclick="createWorkflow('Weekly Report','weekly','generate_report')">
-                <strong>Weekly Report</strong><br><span style="font-size:11px;color:var(--muted);">Auto-generate weekly performance report</span>
+                <strong>Weekly Report</strong><br><span style="font-size:11px;color:var(--muted);">Saves a "weekly → generate report" pair</span>
             </button>
             <button class="btn btn-secondary" style="text-align:left;padding:12px;" onclick="createWorkflow('Closed Deal Celebration','deal_closed','notify_team')">
-                <strong>Closed Deal Alert</strong><br><span style="font-size:11px;color:var(--muted);">Celebrate when a deal closes!</span>
+                <strong>Closed Deal Alert</strong><br><span style="font-size:11px;color:var(--muted);">Saves a "deal closed → notify team" pair</span>
             </button>
         </div>
     </div>`;
@@ -1013,7 +1016,7 @@ function renderCustomWorkflows(){
 function renderTools(){
     return `<h2>Tools</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
-        <div class="card"><h4>📋 Clipboard</h4><p>Copy generated content with one click.</p><button class="btn btn-sm btn-primary" onclick="navigator.clipboard.readText().then(t=>showToast('Pasted from clipboard','info')).catch(()=>showToast('No clipboard access','error'))">Paste Clipboard</button></div>
+        <div class="card"><h4>📋 Clipboard</h4><p>Every generated template carries its own 📋 Copy button — one click puts the text on your clipboard.</p><button class="btn btn-sm btn-primary" onclick="navigator.clipboard.readText().then(t=>showToast(t?'Clipboard has text':'Clipboard is empty','info')).catch(()=>showToast('No clipboard access','error'))">Check Clipboard</button></div>
         <div class="card"><h4>🖨️ Print</h4><p>Print the current view.</p><button class="btn btn-sm btn-primary" onclick="window.print()">Print Page</button></div>
         <div class="card"><h4>📤 Share</h4><p>Share this app with colleagues.</p><button class="btn btn-sm btn-primary" onclick="navigator.share?navigator.share({title:'DealIQ Pro',url:location.href}):showToast('Share not supported','error')">Share Link</button></div>
         <div class="card"><h4>📥 Export Data</h4><p>Download all your data as JSON.</p><button class="btn btn-sm btn-primary" onclick="document.getElementById('export-btn').click()">Export JSON</button></div>
@@ -1132,6 +1135,13 @@ function attachPageEvents(hash){
         document.getElementById('pq-results').innerHTML=`<div class="card"><p>Max Monthly Payment: <strong>$${maxPayment.toFixed(0)}</strong></p><p>Estimated Max Loan: <strong>$${maxLoan.toFixed(0)}</strong></p><p>Based on 28% front-end ratio</p></div>`;
     });
 
+    // Pre-qual copy result
+    document.getElementById('pq-copy-btn')?.addEventListener('click',()=>{
+        const txt=document.getElementById('pq-results')?.innerText||'';
+        if(!txt){showToast('Calculate first','error');return;}
+        navigator.clipboard.writeText(txt).then(()=>showToast('Copied','success')).catch(()=>showToast('Copy failed','error'));
+    });
+
     // Amortization
     document.getElementById('generate-amortization-btn')?.addEventListener('click',()=>{
         const mc=window._mc;if(!mc){showToast('Calculate mortgage first','error');return;}
@@ -1163,8 +1173,8 @@ function attachPageEvents(hash){
         const client=document.getElementById('ref-client')?.value;
         const note=document.getElementById('ref-note')?.value;
         if(!client){showToast('Select a client','error');return;}
-        appData.referrals.push({id:getNextId(),client,note,direction:'out',status:'Sent',date:new Date().toISOString().split('T')[0]});
-        pushUndo();saveUserData();renderPage('referrals');showToast('Referral sent','success');
+        appData.referrals.push({id:getNextId(),client,note,direction:'out',status:'Logged',date:new Date().toISOString().split('T')[0]});
+        pushUndo();saveUserData();renderPage('referrals');showToast('Referral logged','success');
     });
 
     // Enterprise: Add team member
@@ -1291,7 +1301,7 @@ function showOnboarding(){
         {title:'Copy Templates 📝',content:'Fill in the blanks for listing descriptions, market reports, follow-up sequences and more. 23 templates in all, every one of them offline.',icon:'📝'},
         {title:'Mortgage Calculator 🧮',content:'Full mortgage calculator with amortization, pre-qualification, and rate sheets for your clients.',icon:'🧮'},
         {title:'Team Management 👥',content:'Add team members, assign roles, and track activity. Perfect for brokerages of any size.',icon:'👥'},
-        {title:'You\'re All Set! 🎉',content:'Start by adding your first property or deal. Click the sidebar to explore all features.',icon:'🎉'}
+        {title:'You\'re All Set! 🎉',content:'Start by adding your first property, then import a JSON file to load your deals. Click the sidebar to explore all features.',icon:'🎉'}
     ];
     let currentStep=0;
     function renderStep(){
@@ -1334,7 +1344,7 @@ function renderHelp(){
             <h4>🚀 Quick Start</h4>
             <div style="font-size:13px;line-height:1.8;">
                 <p><strong>1. Add a Property</strong> — Go to Properties → Add Listing</p>
-                <p><strong>2. Create a Deal</strong> — Go to Deals Pipeline → Add Deal</p>
+                <p><strong>2. Add a Deal</strong> — There is no "Add Deal" button: deals arrive by JSON import. Click <strong>Import</strong> in the top bar and choose a <code>.json</code> file previously exported from DealIQ Pro.</p>
                 <p><strong>3. Add Contacts</strong> — Go to Clients → Add Contact</p>
                 <p><strong>4. Generate Content</strong> — Go to Templates → Pick a template</p>
                 <p><strong>5. Track Progress</strong> — Dashboard shows all your metrics</p>
