@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Newsletter — DealIQ Pro</title>
+    <title>Free AI Listing Prompts — DealIQ Pro</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A1628'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23C8963E'%3EDQ%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -38,64 +38,67 @@
 <body>
     <div class="container">
         <div class="icon">📬</div>
-        <h1>Real Estate <span>Insights</span></h1>
-        <p class="subtitle">Weekly tips, tools, and strategies for real estate investors and wholesalers. Join 2,000+ subscribers.</p>
+        <h1>Free <span>AI Listing Prompts</span></h1>
+        <p class="subtitle">5 AI prompts that write real estate listing descriptions in 60 seconds. Ask for them by email and we will send them to you.</p>
         
         <div class="form" id="newsletterForm">
             <div class="input-group">
                 <input type="email" id="email" placeholder="Enter your email address" required>
-                <button class="btn btn-primary" onclick="subscribe()">Subscribe</button>
+                <button class="btn btn-primary" onclick="requestPrompts()">Request the Prompts</button>
             </div>
-            <p style="font-size:12px;color:var(--muted);margin-top:8px">No spam. Unsubscribe anytime. We respect your privacy.</p>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px">This button opens your own email app addressed to support@diverseinc.net &mdash; nothing is sent automatically from this page. No spam. We respect your privacy.</p>
+            <p style="font-size:13px;color:var(--muted);margin-top:12px">Prefer to type it yourself? Email <a href="mailto:support@diverseinc.net?subject=DealIQ%20AI%20listing%20prompts" style="color:var(--teal);font-weight:600">support@diverseinc.net</a> and ask for the 5 AI listing description prompts.</p>
         </div>
         
-        <div class="success" id="successMsg">
-            <div class="icon">🎉</div>
-            <h2>You're in!</h2>
-            <p style="color:var(--muted);margin:16px 0">Check your inbox for a welcome email. Your first issue arrives next Tuesday.</p>
-            <a href="landing.html" style="color:var(--teal);font-weight:600">← Back to DealIQ Pro</a>
+        <div class="success" id="promptsPanel" style="display:block">
+            <div class="icon">✉</div>
+            <h2>Get the prompts by email</h2>
+            <p style="color:var(--muted);margin:16px 0">This page cannot email you on its own, and we do not send a newsletter. To get the 5 AI listing description prompts, send us a short email and we will reply with all 5.</p>
+            <a class="btn btn-primary" href="mailto:support@diverseinc.net?subject=DealIQ%20AI%20listing%20prompts" style="display:inline-block;text-decoration:none">Email support@diverseinc.net</a>
+            <p style="font-size:13px;color:var(--muted);margin:16px 0 0">Subject: DealIQ AI listing prompts. Include the address you want them sent to.</p>
+            <p style="margin:16px 0 0"><a href="landing.html" style="color:var(--teal);font-weight:600">← Back to DealIQ Pro</a></p>
         </div>
         
         <div class="benefits">
             <div class="benefit">
                 <span class="check">✓</span>
                 <div class="text">
-                    <strong>Weekly Deal Analysis</strong>
-                    <span>Real examples of deals, what worked, and lessons learned</span>
+                    <strong>1. Listing Description Generator</strong>
+                    <span>Writes a full property listing description from the address, square footage and key features</span>
                 </div>
             </div>
             <div class="benefit">
                 <span class="check">✓</span>
                 <div class="text">
-                    <strong>Market Trends</strong>
-                    <span>What's happening in real estate investing right now</span>
+                    <strong>2. Just Sold Email</strong>
+                    <span>A past-client announcement email that celebrates the sale and asks for referrals</span>
                 </div>
             </div>
             <div class="benefit">
                 <span class="check">✓</span>
                 <div class="text">
-                    <strong>Tool Reviews</strong>
-                    <span>Honest reviews of tools and software for investors</span>
+                    <strong>3. Open House Follow-up</strong>
+                    <span>A follow-up email to open house visitors with a soft call to action</span>
                 </div>
             </div>
             <div class="benefit">
                 <span class="check">✓</span>
                 <div class="text">
-                    <strong>Exclusive Templates</strong>
-                    <span>Free templates and resources only for subscribers</span>
+                    <strong>4. Listing Appointment Script</strong>
+                    <span>A seller appointment script that handles the three common objections</span>
                 </div>
             </div>
             <div class="benefit">
                 <span class="check">✓</span>
                 <div class="text">
-                    <strong>Early Access</strong>
-                    <span>Be the first to know about new DealIQ Pro features</span>
+                    <strong>5. Market Report</strong>
+                    <span>A one-page market report for the neighborhood, with a short forecast</span>
                 </div>
             </div>
         </div>
         
         <div class="subscriber-count">
-            Join <strong>2,000+</strong> real estate professionals already subscribed
+            One email, <strong>5 prompts</strong>, yours to keep &mdash; no newsletter, no mailing list
         </div>
     </div>
     
@@ -104,14 +107,16 @@
     </footer>
     
     <script>
-    function subscribe(){
-        const email=document.getElementById('email').value;
+    // There is no newsletter, no mailing list and no server endpoint on this
+    // host, so nothing can be sent automatically from this page. The only
+    // honest delivery path is the visitor's own email client: we open a
+    // prefilled email to support@diverseinc.net and the visitor sends it.
+    function requestPrompts(){
+        const email=document.getElementById('email').value.trim();
         if(!email||!email.includes('@')){alert('Please enter a valid email.');return;}
-        let subs=JSON.parse(localStorage.getItem('dealiq_subscribers')||'[]');
-        subs.push({email,subscribedAt:new Date().toISOString()});
-        localStorage.setItem('dealiq_subscribers',JSON.stringify(subs));
-        document.getElementById('newsletterForm').style.display='none';
-        document.getElementById('successMsg').style.display='block';
+        const subject='DealIQ AI listing prompts';
+        const body='Please send the 5 AI listing description prompts to '+email+'.\n\nThank you.';
+        window.location.href='mailto:support@diverseinc.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     }
     function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dealiq_dark',document.body.classList.contains('dark'));}
     if(localStorage.getItem('dealiq_dark')==='true')document.body.classList.add('dark');
