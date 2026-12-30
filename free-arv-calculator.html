@@ -58,6 +58,7 @@
   .email-gate input{flex:1}
   .success{background:#DCFCE7;color:#166534;padding:16px;border-radius:8px;margin-top:16px;display:none}
   .success.show{display:block}
+  .success.error{background:#FEE2E2;color:#991B1B}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px;padding-top:24px;border-top:1px solid var(--border)}
   @media(max-width:600px){.grid,.stat-grid{grid-template-columns:1fr}}
 </style>
@@ -123,7 +124,7 @@
 
 <div class="email-gate" id="emailGate">
   <h3 style="margin-bottom:8px">📧 Email me this analysis</h3>
-  <p style="color:var(--muted);font-size:14px">Save this calculation to your inbox. We'll also send you 2 free tools (a property analysis template and a 5-prompt starter pack for AI listing descriptions). No spam, unsubscribe anytime.</p>
+  <p style="color:var(--muted);font-size:14px">Save this calculation to your inbox. We'll also send you a 5-prompt starter pack for AI listing descriptions. No spam, unsubscribe anytime.</p>
   <div class="row">
     <input type="email" id="emailInput" placeholder="you@example.com" required>
     <button class="btn btn-secondary" onclick="submitEmail()">Send</button>
@@ -194,16 +195,23 @@ async function submitEmail() {
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(calc)
     });
-    if (res.ok || res.status === 404) {
-      // 404 = endpoint doesn't exist yet, treat as queued
-      document.getElementById('successMsg').classList.add('show');
+    if (res.ok) {
+      const box = document.getElementById('successMsg');
+      box.classList.remove('error');
+      box.textContent = '✓ Sent! Check your inbox in a moment.';
+      box.classList.add('show');
       document.getElementById('emailInput').value = '';
     } else {
-      alert('Email capture failed: ' + res.status);
+      const box = document.getElementById('successMsg');
+      box.classList.add('error');
+      box.textContent = 'We could not send that just now. Please try again, or email support@diverseinc.net and we will send it to you.';
+      box.classList.add('show');
     }
   } catch (e) {
-    // Network error - still show success since we couldn't reach the endpoint
-    document.getElementById('successMsg').classList.add('show');
+    const box = document.getElementById('successMsg');
+    box.classList.add('error');
+    box.textContent = 'We could not reach the server. Please try again, or email support@diverseinc.net and we will send it to you.';
+    box.classList.add('show');
   }
 }
 

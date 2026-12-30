@@ -99,6 +99,7 @@
         .lead-magnet .btn-accent:hover{background:#a8782e}
         .lead-success{display:none;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);padding:12px;border-radius:8px;margin-top:16px;color:#fff}
         .lead-success.show{display:block}
+        .lead-success.lead-error{background:rgba(120,20,20,0.35);border-color:rgba(255,190,190,0.5)}
     </style>
 
     <!-- Analytics: Plausible Cloud (active; signup at plausible.io, free 30-day trial) -->
@@ -239,7 +240,7 @@
               <a href="https://diverseinc.gumroad.com/l/askpn" target="_blank" rel="noopener" class="btn btn-accent" style="width:100%;justify-content:center">Buy on Gumroad — $39 →</a>
             </div>
         </div>
-        <p style="text-align:center;color:var(--muted);margin-top:24px;font-size:14px;font-weight:600">30-day money-back guarantee · Instant download</p>
+        <p style="text-align:center;color:var(--muted);margin-top:24px;font-size:14px;font-weight:600">30-day money-back guarantee · Instant download · Email support@diverseinc.net for a refund</p>
     </section>
     </main>
 
@@ -252,7 +253,7 @@
             <a href="status.html" style="color:var(--muted)">Status</a> · 
             <a href="terms.html" style="color:var(--muted)">Terms</a> · 
             <a href="privacy.html" style="color:var(--muted)">Privacy</a> · 
-            <a href="mailto:support@diverseindustriesinc.com" style="color:var(--muted)">Support</a>
+            <a href="mailto:support@diverseinc.net" style="color:var(--muted)">Support</a>
         </p>
     </footer>
     
@@ -272,15 +273,24 @@
             if(!email||!email.includes('@'))return false;
             const payload={email,source:'landing-lead-magnet',ts:Date.now()};
             rememberLead(email);
+            const box=document.getElementById('leadSuccess');
+            const form=document.getElementById('leadForm');
             try{
                 const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-                if(res.ok||res.status===404){
-                    document.getElementById('leadSuccess').classList.add('show');
-                    document.getElementById('leadForm').reset();
+                if(res.ok){
+                    box.classList.remove('lead-error');
+                    box.textContent='✓ Sent! Check your inbox in 60 seconds.';
+                    box.classList.add('show');
+                    form.reset();
+                }else{
+                    box.classList.add('lead-error');
+                    box.textContent='We could not send the prompts just now. Please try again, or email support@diverseinc.net and we will send them to you.';
+                    box.classList.add('show');
                 }
             }catch(err){
-                document.getElementById('leadSuccess').classList.add('show');
-                document.getElementById('leadForm').reset();
+                box.classList.add('lead-error');
+                box.textContent='We could not reach the server. Please try again, or email support@diverseinc.net and we will send the prompts to you.';
+                box.classList.add('show');
             }
             return false;
         }

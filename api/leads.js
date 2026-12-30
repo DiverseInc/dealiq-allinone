@@ -62,7 +62,7 @@ const WELCOME_EMAIL = {
 'Founder, Diverse Industries Inc.\n' +
 'https://dealiq.diverseindustriesinc.com\n' +
 '\n' +
-'P.S. Try DealIQ Pro free (full CRM, 23 AI generators, 12 more calculators) at https://dealiq.diverseindustriesinc.com/landing'
+'P.S. DealIQ Pro is a one-time $39 purchase (full CRM, 23 AI generators, 12 more calculators) at https://dealiq.diverseindustriesinc.com/landing'
 };
 
 // ---------- Minimal Resend REST client (raw HTTPS, no npm dependency) ----------

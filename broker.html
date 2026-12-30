@@ -282,7 +282,7 @@ function showUpgradeModal(){
             <div style="font-size:32px;font-weight:800;">$39</div>
             <div style="font-size:12px;color:var(--muted);margin-top:4px;">one time</div>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Everything in one 128 KB HTML file. 30-day money-back guarantee.</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Everything in one 128 KB HTML file. 30-day money-back guarantee. Email support@diverseinc.net for a refund.</p>
         <a class="btn btn-accent" href="${GUMROAD_URL}" target="_blank" rel="noopener" style="margin-right:8px;">Buy on Gumroad — $39</a>
         <button class="btn btn-secondary" onclick="closeModal()">Maybe Later</button>
         <p style="font-size:11px;color:var(--muted);margin-top:12px;">Already purchased? <a href="#" onclick="activateLicense();return false;">Enter license key</a></p>
@@ -1080,38 +1080,21 @@ function renderAPIIntegrations(){
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
         <div class="card">
             <h4>API Key</h4>
-            <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Use this key to access the DealIQ API.</p>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">DealIQ Pro does not include a hosted API. This key is a local marker stored in your own browser — it is not a credential for any server.</p>
             <div style="display:flex;gap:8px;margin-bottom:16px;">
                 <input id="api-key-display" value="${apiKey}" readonly style="flex:1;font-family:monospace;">
-                <button class="btn btn-sm btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('api-key-display').value);showToast('API key copied','success');">Copy</button>
+                <button class="btn btn-sm btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('api-key-display').value);showToast('Local key copied','success');">Copy</button>
             </div>
             <h4>Endpoints</h4>
             <div style="font-size:13px;font-family:monospace;background:var(--bg);padding:12px;border-radius:8px;">
-                <p>GET /api/deals — List all deals</p>
-                <p>GET /api/contacts — List all contacts</p>
-                <p>POST /api/deals — Create a deal</p>
-                <p>GET /api/analytics — Revenue metrics</p>
-                <p>POST /api/webhooks — Register webhook</p>
+                <p>No hosted API endpoints. DealIQ Pro is a single HTML file that runs on your own device — use the built-in CSV and JSON export to move your data.</p>
             </div>
         </div>
         <div class="card">
             <h4>Integrations</h4>
             <div style="display:flex;flex-direction:column;gap:12px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:8px;">
-                    <div><strong>Zillow</strong><br><span style="font-size:12px;color:var(--muted);">Property data & comps</span></div>
-                    <button class="btn btn-sm btn-primary" onclick="showToast('Connect via Settings','info')">Connect</button>
-                </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:8px;">
-                    <div><strong>Zapier</strong><br><span style="font-size:12px;color:var(--muted);">5000+ app connections</span></div>
-                    <button class="btn btn-sm btn-primary" onclick="showToast('Connect via Settings','info')">Connect</button>
-                </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:8px;">
-                    <div><strong>Google Calendar</strong><br><span style="font-size:12px;color:var(--muted);">Sync events</span></div>
-                    <button class="btn btn-sm btn-primary" onclick="showToast('Connect via Settings','info')">Connect</button>
-                </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:8px;">
-                    <div><strong>Mailchimp</strong><br><span style="font-size:12px;color:var(--muted);">Email campaigns</span></div>
-                    <button class="btn btn-sm btn-primary" onclick="showToast('Connect via Settings','info')">Connect</button>
+                <div style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+                    <div><strong>No hosted integrations</strong><br><span style="font-size:12px;color:var(--muted);">DealIQ Pro runs entirely in your browser and does not connect to outside services. Export your data and bring it into the tools you already use.</span></div>
                 </div>
             </div>
         </div>
@@ -1536,8 +1519,8 @@ function renderHelp(){
         <div class="card" style="text-align:center;">
             <i class="fa-solid fa-envelope" style="font-size:24px;color:var(--teal);margin-bottom:8px;"></i>
             <h4>Email Support</h4>
-            <p style="font-size:12px;color:var(--muted);">support@diverseindustriesinc.com</p>
-            <a href="mailto:support@diverseindustriesinc.com" class="btn btn-sm btn-primary" style="margin-top:8px;">Send Email</a>
+            <p style="font-size:12px;color:var(--muted);">support@diverseinc.net</p>
+            <a href="mailto:support@diverseinc.net" class="btn btn-sm btn-primary" style="margin-top:8px;">Send Email</a>
         </div>
         <div class="card" style="text-align:center;">
             <i class="fa-brands fa-twitter" style="font-size:24px;color:var(--teal);margin-bottom:8px;"></i>
@@ -1592,11 +1575,11 @@ function renderHelp(){
             if(d && d.paid){
                 finish(true, 'Payment confirmed - welcome to DealIQ Pro. Check your email for details.');
             }else{
-                finish(false, 'We could not confirm that payment yet. If you were charged, email support@diverseindustriesinc.com and we will sort it immediately.');
+                finish(false, 'We could not confirm that payment yet. If you were charged, email support@diverseinc.net and we will sort it immediately.');
             }
         })
         .catch(function(){
-            finish(false, 'Could not reach the payment service. If you were charged, email support@diverseindustriesinc.com.');
+            finish(false, 'Could not reach the payment service. If you were charged, email support@diverseinc.net.');
         });
 })();
 </script>

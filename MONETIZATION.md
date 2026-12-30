@@ -26,7 +26,11 @@ Sold on Gumroad: https://diverseinc.gumroad.com/l/askpn. One-time purchase — n
 
 **Strategy:** Run launch promotions during the Product Hunt launch to generate initial revenue and users.
 
-### 3. Affiliate Marketing (Passive — 5% of revenue)
+### 3. Affiliate Marketing (planned — not currently running)
+
+No affiliate programme is running today. There is no commission rate, no cookie window, no payout schedule and no referral tracking, and no customer is promised a referral commission. If one is ever launched, its real terms will be published here first.
+
+The intended model, if it is launched:
 
 | Affiliate | Commission | Products |
 |-----------|------------|----------|
@@ -72,9 +76,9 @@ The app includes a white-label setting, so a branded copy can be sold alongside 
    - Calculator landing pages
    - Template pages
 
-2. **Referral Program**
-   - Commission for each referral
-   - Viral loop
+2. **Referral Program (not currently running)**
+   - No referral programme is running today: there are no referral rewards, no referral codes and no referral tracking
+   - If one is launched, its real terms will be published before anyone is asked to join
 
 3. **Partnerships**
    - Real estate schools
