@@ -6,48 +6,39 @@
 
 ## 💰 Revenue Streams
 
-### 1. SaaS Subscriptions (Primary — 80% of revenue)
+### 1. One-time sales (Primary — 80% of revenue)
 
-| Plan | Price | Target | Features |
-|------|-------|--------|----------|
-| **Free** | $0 | Lead generation | 6 calculators, forms, basic CRM |
-| **Pro** | $29/mo | Individual investors | All 13 calculators, unlimited AI, team (5) |
-| **Enterprise** | $99/mo | Brokerages | Unlimited users, API, custom domain |
+| Product | Price | Target | Features |
+|--------|-------|--------|----------|
+| **DealIQ Pro** | $39 one-time | Brokers, wholesalers, investors | Everything: CRM, pipeline, 23 AI generators, 13 calculators, 9 forms, goal tracking and reporting |
+
+Sold on Gumroad: https://diverseinc.gumroad.com/l/askpn. One-time purchase — no subscription, no tiers, no usage limits.
 
 **Projections:**
-| Month | Free Users | Pro Users | Enterprise | MRR |
-|-------|------------|-----------|------------|-----|
-| 1 | 100 | 5 | 0 | $145 |
-| 3 | 500 | 25 | 2 | $923 |
-| 6 | 2,000 | 100 | 5 | $3,350 |
-| 12 | 10,000 | 500 | 20 | $16,300 |
+| Month | One-time sales | Revenue |
+|-------|----------------|--------|
+| 1 | 5 | $195 |
+| 3 | 25 | $975 |
+| 6 | 100 | $3,900 |
+| 12 | 500 | $19,500 |
 
-### 2. Lifetime Deals (Launch — 10% of revenue)
+### 2. Launch Promotions (10% of revenue)
 
-| Deal | Price | Duration |
-|------|-------|----------|
-| Lifetime Pro | $99 | One-time |
-| Lifetime Enterprise | $299 | One-time |
-
-**Strategy:** Run lifetime deals during Product Hunt launch to generate initial revenue and users.
+**Strategy:** Run launch promotions during the Product Hunt launch to generate initial revenue and users.
 
 ### 3. Affiliate Marketing (Passive — 5% of revenue)
 
 | Affiliate | Commission | Products |
 |-----------|------------|----------|
-| Stripe | 0% | Payment processing |
+| Gumroad | 0% | Payment processing |
 | Zapier | 20% | Integrations |
 | Real estate courses | 30-50% | Educational content |
 | CRM tools | 20-30% | Recommended tools |
 | Hardware (scanners) | 5-15% | Equipment referrals |
 
-### 4. White-Label Licensing (Enterprise — 5% of revenue)
+### 4. White-Label Branding (5% of revenue)
 
-| License | Price | Features |
-|---------|-------|----------|
-| Basic | $499/mo | Custom branding, 10 users |
-| Pro | $999/mo | Custom domain, 50 users |
-| Enterprise | $2,499/mo | Full white-label, unlimited |
+The app includes a white-label setting, so a branded copy can be sold alongside the standard file. There is no separate licensing tier and no per-seat pricing.
 
 ---
 
@@ -57,7 +48,7 @@
 
 1. **Product Hunt Launch**
    - Target: 100+ upvotes
-   - Promo code: PH3FREE (3 months free)
+   - Launch promo code (if one is running)
    
 2. **Reddit Blitz**
    - r/realestate
@@ -82,7 +73,7 @@
    - Template pages
 
 2. **Referral Program**
-   - Give 1 month free for each referral
+   - Commission for each referral
    - Viral loop
 
 3. **Partnerships**
@@ -117,7 +108,7 @@
 ## 🎯 Key Metrics
 
 ### North Star Metric
-**Monthly Recurring Revenue (MRR)**
+**One-time sales revenue**
 
 ### Supporting Metrics
 
@@ -125,8 +116,7 @@
 |--------|------------------|-------------------|
 | Signups | 500 | 10,000 |
 | Conversion Rate | 5% | 5% |
-| MRR | $1,000 | $16,000 |
-| Churn Rate | <5% | <3% |
+| One-time sales revenue | $1,000 | $16,000 |
 | NPS | >50 | >60 |
 | CAC | <$50 | <$30 |
 | LTV | >$300 | >$500 |
@@ -162,15 +152,13 @@
 
 ## 💡 Pricing Psychology
 
-1. **Free tier** → Get them hooked
-2. **$29/mo** → Affordable for individuals
-3. **$99/mo** → No-brainer for teams
-4. **Lifetime $99** → Impulse buy at launch
+1. **$39 one-time** → One price, everything included
+2. **No tiers** → Nothing to compare against, nothing to upgrade to
 
 **Key principles:**
-- Anchor with Enterprise price
-- Show value per month ($0.97/day for Pro)
-- Offer annual discount (2 months free)
+- One price, no tier ladder
+- 30-day money-back guarantee
+- Instant download, no renewal
 
 ---
 
