@@ -131,7 +131,7 @@
         <div style="display:flex;align-items:center;gap:12px;">
             <button class="mobile-menu-btn btn-icon" id="mobile-menu-toggle"><i class="fa-solid fa-bars"></i></button>
             <div class="logo-container" style="display:flex;align-items:center;gap:12px;">
-                <span id="sub-badge" class="badge badge-navy" style="cursor:pointer;" onclick="showUpgradeModal('features')">Starter</span>
+                <span id="sub-badge" class="badge badge-amber" style="cursor:pointer;" onclick="showUpgradeModal()">DealIQ Pro</span>
             </div>
         </div>
         <div id="role-switcher" class="responsive-hide" style="display:flex;background:var(--bg);border-radius:30px;padding:4px;">
@@ -210,32 +210,29 @@ let currentUser=null,darkMode=localStorage.getItem('diverse_dark')==='true';
 let currentMonth=new Date().getMonth(),currentYear=new Date().getFullYear();
 const UNDO_LIMIT=20;let undoStack=[],redoStack=[];
 
-// ─── Subscription & Feature Gating ─────────
+// ─── Purchase (one-time $39, no subscription) ─────────
+// DealIQ Pro is a single self-contained HTML file sold once on Gumroad.
+// There is no subscription, no monthly or annual tier, and no usage limits.
+const PLAN_NAME='DealIQ Pro';
+const PLAN_PRICE=39;
+const GUMROAD_URL='https://diverseinc.gumroad.com/l/askpn';
 const PLANS={
-    free:{name:'Starter',price:0,features:{
-        properties:5,clients:10,aiGens:5,documents:100*1024*1024,teamMembers:1,workflows:0,
-        analytics:'basic',apiAccess:false,whiteLabel:false,support:'community',deals:Infinity,loans:Infinity
-    }},
-    pro:{name:'Pro',price:29,features:{
-        properties:Infinity,clients:Infinity,aiGens:Infinity,documents:1024*1024*1024,teamMembers:5,workflows:3,
-        analytics:'advanced',apiAccess:false,whiteLabel:true,support:'email',deals:Infinity,loans:Infinity
-    }},
-    enterprise:{name:'Enterprise',price:99,features:{
-        properties:Infinity,clients:Infinity,aiGens:Infinity,documents:10*1024*1024*1024,teamMembers:Infinity,workflows:Infinity,
-        analytics:'advanced+api',apiAccess:true,whiteLabel:true,support:'priority',deals:Infinity,loans:Infinity
+    dealiq:{name:PLAN_NAME,price:PLAN_PRICE,features:{
+        properties:Infinity,clients:Infinity,aiGens:Infinity,documents:Infinity,teamMembers:Infinity,workflows:Infinity,
+        analytics:'full',apiAccess:true,whiteLabel:true,support:'email',deals:Infinity,loans:Infinity
     }}
 };
 
 function getSubscription(){
-    return appData.subscription||{plan:'free',stripeCustomerId:null,stripeSubscriptionId:null,currentPeriodEnd:null};
+    return appData.subscription||{plan:'dealiq',licenseKey:null};
 }
 function setSubscription(sub){
     appData.subscription=sub;saveUserData();
 }
-function getPlan(){return getSubscription().plan;}
-function getPlanFeatures(){return PLANS[getPlan()]||PLANS.free;}
-function isPro(){return getPlan()==='pro'||getPlan()==='enterprise';}
-function isEnterprise(){return getPlan()==='enterprise';}
+function getPlan(){return 'dealiq';}
+function getPlanFeatures(){return PLANS.dealiq;}
+function isPro(){return true;}
+function isEnterprise(){return true;}
 
 // Usage tracking
 function getUsage(type){
@@ -275,22 +272,20 @@ function checkFeature(feature,showUpgrade=true){
     return true; // All features enabled
 }
 
-// Upgrade modal
-function showUpgradeModal(feature){
-    const currentPlan=getPlan();
-    const nextPlan=currentPlan==='free'?'pro':'enterprise';
-    const plan=PLANS[nextPlan];
+// Purchase modal — one-time $39, no subscription
+function showUpgradeModal(){
     openModal(`<div style="text-align:center;padding:20px;">
-        <div style="font-size:48px;margin-bottom:16px;">🔒</div>
-        <h3>Upgrade to ${plan.name}</h3>
-        <p style="color:var(--muted);margin:12px 0;">This feature requires the ${plan.name} plan.</p>
+        <div style="font-size:48px;margin-bottom:16px;">🔑</div>
+        <h3>Get DealIQ Pro</h3>
+        <p style="color:var(--muted);margin:12px 0;">One-time purchase. You own the file. No subscription, no renewal.</p>
         <div style="background:var(--bg);padding:16px;border-radius:8px;margin:16px 0;">
-            <div style="font-size:32px;font-weight:800;">$${plan.price}<span style="font-size:14px;font-weight:400;color:var(--muted);">/mo</span></div>
+            <div style="font-size:32px;font-weight:800;">$39</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">one time</div>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Includes unlimited ${feature} and more.</p>
-        <button class="btn btn-accent" onclick="checkout('${nextPlan}')" style="margin-right:8px;">Upgrade Now</button>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Everything in one 128 KB HTML file. 30-day money-back guarantee.</p>
+        <a class="btn btn-accent" href="${GUMROAD_URL}" target="_blank" rel="noopener" style="margin-right:8px;">Buy on Gumroad — $39</a>
         <button class="btn btn-secondary" onclick="closeModal()">Maybe Later</button>
-        ${currentPlan==='free'?'<p style="font-size:11px;color:var(--muted);margin-top:12px;">Already have a plan? <a href="#" onclick="activateLicense();return false;">Enter license key</a></p>':''}
+        <p style="font-size:11px;color:var(--muted);margin-top:12px;">Already purchased? <a href="#" onclick="activateLicense();return false;">Enter license key</a></p>
     </div>`);
 }
 
@@ -300,12 +295,12 @@ function activateLicense(){
     if(!key)return;
     // In production, validate with Stripe API
     if(key.startsWith('dip_')){
-        setSubscription({plan:'pro',licenseKey:key,activatedAt:new Date().toISOString()});
-        showToast('License activated! Pro features unlocked.','success');
+        setSubscription({plan:'dealiq',licenseKey:key,activatedAt:new Date().toISOString()});
+        showToast('License activated! DealIQ Pro features unlocked.','success');
         closeModal();renderSidebar();navigate(appData.currentHash);
     }else if(key.startsWith('die_')){
-        setSubscription({plan:'enterprise',licenseKey:key,activatedAt:new Date().toISOString()});
-        showToast('License activated! Enterprise features unlocked.','success');
+        setSubscription({plan:'dealiq',licenseKey:key,activatedAt:new Date().toISOString()});
+        showToast('License activated! DealIQ Pro features unlocked.','success');
         closeModal();renderSidebar();navigate(appData.currentHash);
     }else{
         showToast('Invalid license key.','error');
@@ -317,9 +312,9 @@ function updateSubscriptionBadge(){
     const badge=document.getElementById('sub-badge');
     if(badge){
         const plan=getPlan();
-        const colors={free:'badge-navy',pro:'badge-teal',enterprise:'badge-amber'};
+        const colors={dealiq:'badge-amber'};
         badge.className=`badge ${colors[plan]||'badge-navy'}`;
-        badge.textContent=PLANS[plan]?.name||'Starter';
+        badge.textContent=PLANS[plan]?.name||PLAN_NAME;
     }
 }
 function pushUndo(){undoStack.push(JSON.stringify(appData));if(undoStack.length>UNDO_LIMIT)undoStack.shift();redoStack=[];}
@@ -619,14 +614,9 @@ function renderReports(){
     return `<h2>Reports</h2><div class="card"><h4>Closed Deals (${cd.length})</h4>${cd.length?`<ul>${cd.map(d=>`<li>${d.client} – $${d.value?.toLocaleString()}</li>`).join('')}</ul>`:'None'}<h4>Funded Loans (${cl.length})</h4>${cl.length?`<ul>${cl.map(l=>`<li>${l.borrower} – $${l.amount?.toLocaleString()}</li>`).join('')}</ul>`:'None'}</div>`;
 }
 function renderGenerators(){
-    const plan=getPlanFeatures();
-    const usage=getUsage('aiGens');
-    const limit=plan.aiGens;
-    const limitText=limit===Infinity?'Unlimited':`${usage}/${limit}`;
     return `<h2>AI Generators</h2>
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-        <span class="badge ${getPlan()==='free'?'badge-amber':'badge-teal'}">${limitText} generations</span>
-        ${getPlan()==='free'?'<button class="btn btn-sm btn-accent" onclick="showUpgradeModal(\'AI generators\')">Upgrade for Unlimited</button>':''}
+        <span class="badge badge-teal">All 23 generators included</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px;">`+
         ['marketing','listing','followup','marketreport','objection','preapproval','consultation','cmasummary','probate','fsbo','rentalroi','divorce','luxury','shortsale','investor','firstbuyer','downsizing','staging','webuyhouses','proofoffunds','coldcall','banditsign','sellerscript'].map((t,i)=>`<button class="tab-btn ${i===0?'active':''}" onclick="switchGenTab(this,'${t}')">${t}</button>`).join('')+
@@ -1467,17 +1457,8 @@ window.createWorkflow=function(name,trigger,action){
     pushUndo();saveUserData();renderPage('enterprise-workflows');showToast(`Workflow "${name}" created`,'success');
 };
 
-// ─── CHECKOUT (Stripe) ─────────────────────
-window.checkout=async function(plan){ window.location.href="https://diverseinc.gumroad.com/l/askpn"; return; 
-    try{
-        const res=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan})});
-        const{sessionId}=await res.json();
-        if(sessionId){
-            const stripe=Stripe('pk_live_51PjsxWLPDj7DQPYf3B5PF2AtY4gjjyaZrQ00ZQZg8FLLiyyVvSpMRfg3mt5RzhvsJ9DfCTqYG125XPNRRFM8qaqT00igPilBWH');
-            await stripe.redirectToCheckout({sessionId});
-        }
-    }catch(e){showToast('Checkout error: '+e.message,'error');}
-};
+// ─── CHECKOUT (Gumroad) ─────────────────────
+window.checkout=async function(plan){ window.location.href=GUMROAD_URL; };
 
 // ─── Initialize ────────────────────────────
 document.getElementById('login-screen').style.display='flex';
@@ -1576,8 +1557,8 @@ function renderHelp(){
         <div style="font-size:13px;line-height:1.8;">
             <p><strong>Q: Is my data secure?</strong><br>A: Yes! All data is stored locally in your browser. Nothing is sent to our servers.</p>
             <p><strong>Q: Can I export my data?</strong><br>A: Yes! Click the Export button in the top bar to download all your data as JSON.</p>
-            <p><strong>Q: How do I add team members?</strong><br>A: Go to Team in the sidebar. Pro plan supports up to 5 members, Enterprise supports unlimited.</p>
-            <p><strong>Q: How do I upgrade my plan?</strong><br>A: Click the subscription badge in the top bar, or go to the pricing page.</p>
+            <p><strong>Q: How do I add team members?</strong><br>A: Go to Team in the sidebar. There are no seat limits.</p>
+            <p><strong>Q: How do I get DealIQ Pro?</strong><br>A: Click the DealIQ Pro badge in the top bar, or go to the pricing page. It's a one-time $39 purchase on Gumroad — no subscription, no renewal.</p>
             <p><strong>Q: Can I use this on mobile?</strong><br>A: Yes! The app is fully responsive and works on all devices.</p>
         </div>
     </div>`;
