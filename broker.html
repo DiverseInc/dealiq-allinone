@@ -14,13 +14,10 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A1628'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23C8963E'%3EDQ%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22DealIQ%20Pro%22,%22short_name%22:%22DealIQ%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23F4F6F9%22,%22theme_color%22:%22%230A1628%22,%22description%22:%22All-in-One%20Broker%20Platform%22}">
     <meta name="theme-color" content="#0A1628">
-    <script defer data-domain="dealiq.diverseindustriesinc.com" src="https://plausible.io/js/script.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
-    </script>
     <style>
         :root {
             --navy: #0A1628; --navy-hover: #060F1C; --gold: #C8963E; --teal: #1A7A6B;
@@ -73,6 +70,7 @@
         .spinner{width:20px;height:20px;border:3px solid var(--border);border-top-color:var(--teal);border-radius:50%;animation:spin 0.8s linear infinite;}
         @keyframes spin{to{transform:rotate(360deg);}}
         .empty-state{text-align:center;padding:40px;color:var(--muted);}
+        .graph-host{width:100%;overflow-x:auto;}
         .kanban-column{padding:16px;min-width:250px;flex-shrink:0;transition:background 0.2s;}
         .kanban-column.drag-over{background:rgba(26,122,107,0.1);}
         .deal-card{cursor:grab;transition:transform 0.1s;user-select:none;}
@@ -101,37 +99,12 @@
 <div id="loading-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:9999;align-items:center;justify-content:center;">
     <div class="spinner" style="width:40px;height:40px;border-width:4px;"></div>
 </div>
-<div id="login-screen" style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg);">
-    <div class="card" style="max-width:420px;width:90%;">
-        <h2 style="text-align:center;" id="brand-name-display"></h2>
-        <p style="text-align:center;color:var(--muted);">Sign in to your account</p>
-        <form id="login-form" style="margin-top:20px;">
-            <select id="user-select" style="margin-bottom:12px;"></select>
-            <input type="password" id="password-input" placeholder="Password" required>
-            <button type="submit" class="btn btn-accent" style="width:100%;margin-top:10px;">Sign In</button>
-            <p id="login-error" style="color:var(--red);margin-top:8px;text-align:center;"></p>
-        </form>
-        <p style="text-align:center;margin-top:16px;font-size:14px;">
-            Don't have an account? <a href="#" id="show-signup" style="color:var(--accent);">Create one</a>
-        </p>
-        <form id="signup-form" style="margin-top:16px;display:none;border-top:1px solid var(--border);padding-top:16px;">
-            <p style="text-align:center;color:var(--muted);margin-bottom:12px;">Create Account</p>
-            <input type="text" id="signup-username" placeholder="Username" required style="margin-bottom:8px;">
-            <input type="text" id="signup-name" placeholder="Display Name" required style="margin-bottom:8px;">
-            <input type="password" id="signup-password" placeholder="Password" required style="margin-bottom:8px;">
-            <input type="password" id="signup-confirm" placeholder="Confirm Password" required style="margin-bottom:8px;">
-            <button type="submit" class="btn btn-accent" style="width:100%;">Create Account</button>
-            <p id="signup-error" style="color:var(--red);margin-top:8px;text-align:center;"></p>
-            <p style="text-align:center;margin-top:8px;font-size:13px;"><a href="#" id="hide-signup" style="color:var(--muted);">Back to sign in</a></p>
-        </form>
-    </div>
-</div>
-<div id="main-app" style="display:none;">
+<div id="main-app" style="display:block;">
     <nav id="topbar" style="position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;">
         <div style="display:flex;align-items:center;gap:12px;">
             <button class="mobile-menu-btn btn-icon" id="mobile-menu-toggle"><i class="fa-solid fa-bars"></i></button>
             <div class="logo-container" style="display:flex;align-items:center;gap:12px;">
-                <span id="sub-badge" class="badge badge-amber" style="cursor:pointer;" onclick="showUpgradeModal()">DealIQ Pro</span>
+                <span id="sub-badge" class="badge badge-amber">DealIQ Pro</span>
             </div>
         </div>
         <div id="role-switcher" class="responsive-hide" style="display:flex;background:var(--bg);border-radius:30px;padding:4px;">
@@ -140,11 +113,9 @@
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
             <button class="btn-icon" id="dark-toggle"><i class="fa-solid fa-moon"></i></button>
-            <button class="btn-icon" id="settings-btn" title="White‑Label Settings"><i class="fa-solid fa-gear"></i></button>
             <button class="btn btn-sm btn-secondary responsive-hide" id="export-btn"><i class="fa-solid fa-download"></i> Export</button>
             <button class="btn btn-sm btn-secondary responsive-hide" id="import-btn"><i class="fa-solid fa-upload"></i> Import</button>
             <input type="file" id="import-file" accept=".json" style="display:none;">
-            <button id="logout-btn" class="btn btn-sm btn-secondary"><i class="fa-solid fa-right-from-bracket"></i> Switch</button>
         </div>
     </nav>
     <div style="display:flex;min-height:calc(100vh - 64px);">
@@ -178,157 +149,25 @@ async function saveFileToDB(id,blob){const db=await openDB();return new Promise(
 async function getFileFromDB(id){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,'readonly');const r=tx.objectStore(DB_STORE).get(id);r.onsuccess=()=>res(r.result?.blob||null);r.onerror=()=>rej(r.error);});}
 async function deleteFileFromDB(id){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 
-// ─── Brand & Crypto ────────────────────────
-const DEFAULT_PASSWORD='D3al!Q2026';
-let BRAND=JSON.parse(localStorage.getItem('wl_brand'))||{
-    companyName:'Your Company',
-    logoHTML:'<span style="font-family:Poppins;font-weight:700;font-size:18px;color:var(--text);">YOUR COMPANY</span>',
-    users:{admin:{name:'Admin',storageKey:'wl_admin'},user1:{name:'User 1',storageKey:'wl_user1'}},
-    licenseKeys:[]
-};
-async function ensureUserHashes(){
-    for(const k of Object.keys(BRAND.users)) if(!BRAND.users[k].passwordHash) BRAND.users[k].passwordHash=await hashPassword(DEFAULT_PASSWORD);
-    localStorage.setItem('wl_brand',JSON.stringify(BRAND));
-}
-async function hashPassword(pw){const e=new TextEncoder();const h=await crypto.subtle.digest('SHA-256',e.encode(pw));return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');}
-async function verifyPassword(userKey,pw){const u=BRAND.users[userKey];if(!u)return false;return (await hashPassword(pw))===u.passwordHash;}
-
-// ─── License ───────────────────────────────
-const LIC_KEY='broker_license';
-function checkLicense(){
-    if(!BRAND.licenseKeys.length)return true;
-    const s=localStorage.getItem(LIC_KEY);
-    if(s&&BRAND.licenseKeys.includes(s))return true;
-    const k=prompt('Enter license key:');
-    if(k&&BRAND.licenseKeys.includes(k.trim())){localStorage.setItem(LIC_KEY,k.trim());showToast('License activated!','success');return true;}
-    else{showToast('Invalid license','error');return false;}
-}
-
 // ─── State ─────────────────────────────────
 let appData={properties:[],deals:[],loans:[],contacts:[],calendarEvents:[],documents:[],referrals:[],commissionHistory:[],lenders:[],activeRole:'realestate',currentHash:'realestate-dashboard',templates:[],voiceMemos:[],notes:[]};
-let currentUser=null,darkMode=localStorage.getItem('diverse_dark')==='true';
+let darkMode=localStorage.getItem('diverse_dark')==='true';
 let currentMonth=new Date().getMonth(),currentYear=new Date().getFullYear();
 const UNDO_LIMIT=20;let undoStack=[],redoStack=[];
 
-// ─── Purchase (one-time $39, no subscription) ─────────
-// DealIQ Pro is a single self-contained HTML file sold once on Gumroad.
-// There is no subscription, no monthly or annual tier, and no usage limits.
-const PLAN_NAME='DealIQ Pro';
-const PLAN_PRICE=39;
-const GUMROAD_URL='https://diverseinc.gumroad.com/l/askpn';
-const PLANS={
-    dealiq:{name:PLAN_NAME,price:PLAN_PRICE,features:{
-        properties:Infinity,clients:Infinity,aiGens:Infinity,documents:Infinity,teamMembers:Infinity,workflows:Infinity,
-        analytics:'full',apiAccess:true,whiteLabel:true,support:'email',deals:Infinity,loans:Infinity
-    }}
-};
-
-function getSubscription(){
-    return appData.subscription||{plan:'dealiq',licenseKey:null};
-}
-function setSubscription(sub){
-    appData.subscription=sub;saveUserData();
-}
-function getPlan(){return 'dealiq';}
-function getPlanFeatures(){return PLANS.dealiq;}
-function isPro(){return true;}
-function isEnterprise(){return true;}
-
-// Usage tracking
-function getUsage(type){
-    if(!appData.usage)appData.usage={aiGens:0,resetDate:new Date().toISOString().split('T')[0]};
-    // Reset AI gens monthly
-    const today=new Date().toISOString().split('T')[0];
-    if(appData.usage.resetDate!==today){
-        const last=new Date(appData.usage.resetDate);
-        const now=new Date(today);
-        if(last.getMonth()!==now.getMonth()||last.getFullYear()!==now.getFullYear()){
-            appData.usage.aiGens=0;appData.usage.resetDate=today;
-        }
-    }
-    return appData.usage[type]||0;
-}
-function incrementUsage(type){
-    if(!appData.usage)appData.usage={aiGens:0,resetDate:new Date().toISOString().split('T')[0]};
-    appData.usage[type]=(appData.usage[type]||0)+1;saveUserData();
-}
-function canUseFeature(type){
-    const plan=getPlanFeatures();
-    const usage=getUsage(type);
-    const limit=plan[type];
-    if(limit===Infinity)return true;
-    return usage<limit;
-}
-function getUsageDisplay(type){
-    const plan=getPlanFeatures();
-    const usage=getUsage(type);
-    const limit=plan[type];
-    if(limit===Infinity)return`${usage} used`;
-    return`${usage}/${limit}`;
-}
-
-// Feature gate check
-function checkFeature(feature,showUpgrade=true){
-    return true; // All features enabled
-}
-
-// Purchase modal — one-time $39, no subscription
-function showUpgradeModal(){
-    openModal(`<div style="text-align:center;padding:20px;">
-        <div style="font-size:48px;margin-bottom:16px;">🔑</div>
-        <h3>Get DealIQ Pro</h3>
-        <p style="color:var(--muted);margin:12px 0;">One-time purchase. You own the file. No subscription, no renewal.</p>
-        <div style="background:var(--bg);padding:16px;border-radius:8px;margin:16px 0;">
-            <div style="font-size:32px;font-weight:800;">$39</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:4px;">one time</div>
-        </div>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Everything in one 128 KB HTML file. 30-day money-back guarantee. Email support@diverseinc.net for a refund.</p>
-        <a class="btn btn-accent" href="${GUMROAD_URL}" target="_blank" rel="noopener" style="margin-right:8px;">Buy on Gumroad — $39</a>
-        <button class="btn btn-secondary" onclick="closeModal()">Maybe Later</button>
-        <p style="font-size:11px;color:var(--muted);margin-top:12px;">Already purchased? <a href="#" onclick="activateLicense();return false;">Enter license key</a></p>
-    </div>`);
-}
-
-// License activation (for manual sales)
-function activateLicense(){
-    const key=prompt('Enter your license key:');
-    if(!key)return;
-    // Validate the license key format locally (dip_ = DealIQ Pro)
-    if(key.startsWith('dip_')){
-        setSubscription({plan:'dealiq',licenseKey:key,activatedAt:new Date().toISOString()});
-        showToast('License activated! DealIQ Pro features unlocked.','success');
-        closeModal();renderSidebar();navigate(appData.currentHash);
-    }else if(key.startsWith('die_')){
-        setSubscription({plan:'dealiq',licenseKey:key,activatedAt:new Date().toISOString()});
-        showToast('License activated! DealIQ Pro features unlocked.','success');
-        closeModal();renderSidebar();navigate(appData.currentHash);
-    }else{
-        showToast('Invalid license key.','error');
-    }
-}
-
-// Add subscription badge to topbar
-function updateSubscriptionBadge(){
-    const badge=document.getElementById('sub-badge');
-    if(badge){
-        const plan=getPlan();
-        const colors={dealiq:'badge-amber'};
-        badge.className=`badge ${colors[plan]||'badge-navy'}`;
-        badge.textContent=PLANS[plan]?.name||PLAN_NAME;
-    }
-}
 function pushUndo(){undoStack.push(JSON.stringify(appData));if(undoStack.length>UNDO_LIMIT)undoStack.shift();redoStack=[];}
 function undo(){if(!undoStack.length)return;redoStack.push(JSON.stringify(appData));appData=JSON.parse(undoStack.pop());saveUserData();renderSidebar();navigate(appData.currentHash);showToast('Undo','info');}
 function redo(){if(!redoStack.length)return;undoStack.push(JSON.stringify(appData));appData=JSON.parse(redoStack.pop());saveUserData();renderSidebar();navigate(appData.currentHash);showToast('Redo','info');}
-document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='z'){e.preventDefault();undo();}if(e.ctrlKey&&e.key==='y'){e.preventDefault();redo();}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='z'){e.preventDefault();undo();}if(e.ctrlKey&&e.key==='y'){e.preventDefault();redo();}if(e.ctrlKey&&e.key==='e'){e.preventDefault();document.getElementById('export-btn')?.click();}});
 function getNextId(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).substr(2);}
-function saveUserData(){if(!currentUser)return;localStorage.setItem(BRAND.users[currentUser].storageKey,JSON.stringify(appData));}
+const DATA_KEY='dealiq_pro_data';
+function saveUserData(){try{localStorage.setItem(DATA_KEY,JSON.stringify(appData));}catch(e){}}
 function loadUserData(){
-    const k=BRAND.users[currentUser].storageKey,s=localStorage.getItem(k);
+    const s=localStorage.getItem(DATA_KEY);
     if(s){try{appData=JSON.parse(s);}catch{resetAppData();}}else resetAppData();
     ensureArrays();pushUndo();
 }
-function ensureArrays(){['properties','deals','loans','contacts','calendarEvents','documents','referrals','commissionHistory','lenders','templates','voiceMemos','notes','team','workflows','tasks','webhooks','activityLog'].forEach(t=>{if(!Array.isArray(appData[t]))appData[t]=[];});if(!appData.usage)appData.usage={aiGens:0,resetDate:new Date().toISOString().split('T')[0]};if(!appData.subscription)appData.subscription={plan:'free'};appData.activeRole=appData.activeRole||'realestate';appData.currentHash=appData.currentHash||'realestate-dashboard';}
+function ensureArrays(){['properties','deals','loans','contacts','calendarEvents','documents','referrals','commissionHistory','lenders','templates','voiceMemos','notes','team','workflows','tasks','webhooks','activityLog'].forEach(t=>{if(!Array.isArray(appData[t]))appData[t]=[];});appData.activeRole=appData.activeRole||'realestate';appData.currentHash=appData.currentHash||'realestate-dashboard';}
 function resetAppData(){appData={properties:[],deals:[],loans:[],contacts:[],calendarEvents:[],documents:[],referrals:[],commissionHistory:[],lenders:[],activeRole:'realestate',currentHash:'realestate-dashboard',templates:[],voiceMemos:[],notes:[]};pushUndo();}
 
 // ─── UI Helpers ────────────────────────────
@@ -344,66 +183,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
 function showLoading(){document.getElementById('loading-overlay').style.display='flex';}
 function hideLoading(){document.getElementById('loading-overlay').style.display='none';}
 
-// ─── Login ─────────────────────────────────
-document.getElementById('brand-name-display').textContent=BRAND.companyName;
-document.querySelector('.logo-container').innerHTML=BRAND.logoHTML+'<span id="current-user-badge" class="badge badge-navy"></span>';
-const userSelect=document.getElementById('user-select');
-async function populateUsers(){await ensureUserHashes();userSelect.innerHTML='<option value="">Select user...</option>';Object.keys(BRAND.users).forEach(k=>userSelect.innerHTML+=`<option value="${k}">${BRAND.users[k].name}</option>`);}
-populateUsers();
-document.getElementById('login-form').addEventListener('submit',async function(e){
-    e.preventDefault();if(!checkLicense())return;
-    const u=userSelect.value,p=document.getElementById('password-input').value,err=document.getElementById('login-error');err.textContent='';
-    if(!u){err.textContent='Select a user.';return;}
-    if(!(await verifyPassword(u,p))){err.textContent='Incorrect password.';return;}
-    currentUser=u;loadUserData();
-    document.getElementById('login-screen').style.display='none';document.getElementById('main-app').style.display='block';
-    document.getElementById('current-user-badge').textContent=BRAND.users[currentUser].name;
-    applyDarkMode();renderSidebar();navigate(appData.currentHash);updateSubscriptionBadge();checkOnboarding();
-});
-document.getElementById('show-signup').addEventListener('click',e=>{e.preventDefault();document.getElementById('login-form').style.display='none';document.getElementById('show-signup').parentElement.style.display='none';document.getElementById('signup-form').style.display='block';});
-document.getElementById('hide-signup').addEventListener('click',e=>{e.preventDefault();document.getElementById('signup-form').style.display='none';document.getElementById('login-form').style.display='block';document.getElementById('show-signup').parentElement.style.display='block';});
-document.getElementById('signup-form').addEventListener('submit',async function(e){
-    e.preventDefault();
-    const uname=document.getElementById('signup-username').value.trim();
-    const dname=document.getElementById('signup-name').value.trim();
-    const pw=document.getElementById('signup-password').value;
-    const cf=document.getElementById('signup-confirm').value;
-    const err=document.getElementById('signup-error');err.textContent='';
-    if(!uname||!dname||!pw){err.textContent='All fields required.';return;}
-    if(pw!==cf){err.textContent='Passwords do not match.';return;}
-    if(BRAND.users[uname]){err.textContent='Username already taken.';return;}
-    if(pw.length<4){err.textContent='Password must be at least 4 characters.';return;}
-    BRAND.users[uname]={name:dname,storageKey:'wl_'+uname,passwordHash:await hashPassword(pw)};
-    localStorage.setItem('wl_brand',JSON.stringify(BRAND));
-    currentUser=uname;loadUserData();
-    document.getElementById('login-screen').style.display='none';document.getElementById('main-app').style.display='block';
-    document.getElementById('current-user-badge').textContent=BRAND.users[currentUser].name;
-    applyDarkMode();renderSidebar();navigate(appData.currentHash);updateSubscriptionBadge();checkOnboarding();
-    showToast('Account created!','success');
-});
-document.getElementById('logout-btn').addEventListener('click',()=>{saveUserData();currentUser=null;document.getElementById('login-screen').style.display='flex';document.getElementById('main-app').style.display='none';document.getElementById('password-input').value='';});
 function applyDarkMode(){document.body.classList.toggle('dark-mode',darkMode);document.getElementById('dark-toggle').innerHTML=darkMode?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';}
 document.getElementById('dark-toggle').addEventListener('click',()=>{darkMode=!darkMode;localStorage.setItem('diverse_dark',darkMode);applyDarkMode();});applyDarkMode();
 document.getElementById('mobile-menu-toggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 
-// ─── Settings ──────────────────────────────
-document.getElementById('settings-btn').addEventListener('click',async()=>{
-    const us=Object.entries(BRAND.users).map(([k,v])=>`${k}:${v.name}`).join('\n');
-    openModal(`<h3>⚙️ Settings</h3><form id="settings-form">
-        <div><label>Company</label><input id="set-company" value="${BRAND.companyName}"></div>
-        <div><label>Logo HTML</label><textarea id="set-logo" rows="2">${BRAND.logoHTML}</textarea></div>
-        <div><label>Users (key:Name)</label><textarea id="set-users" rows="4">${us}</textarea></div>
-        <div><label>Default Password</label><input id="set-password" value="${DEFAULT_PASSWORD}"></div>
-        <div><label>License Keys (csv)</label><input id="set-keys" value="${BRAND.licenseKeys.join(',')}"></div>
-        <button type="submit" class="btn btn-accent">Save & Reload</button></form>`);
-    document.getElementById('settings-form').addEventListener('submit',async function(e){
-        e.preventDefault();const lines=document.getElementById('set-users').value.split('\n').filter(l=>l.includes(':'));
-        const nu={};for(const l of lines){const[k,n]=l.split(':').map(s=>s.trim());if(k&&n)nu[k]={name:n,storageKey:'wl_'+k,passwordHash:BRAND.users[k]?.passwordHash||await hashPassword(document.getElementById('set-password').value)};}
-        BRAND.companyName=document.getElementById('set-company').value;BRAND.logoHTML=document.getElementById('set-logo').value;
-        BRAND.users=nu;BRAND.licenseKeys=document.getElementById('set-keys').value.split(',').map(s=>s.trim()).filter(Boolean);
-        localStorage.setItem('wl_brand',JSON.stringify(BRAND));closeModal();showToast('Saved! Reloading...','success');setTimeout(()=>location.reload(),1500);
-    });
-});
 document.getElementById('export-btn').addEventListener('click',()=>{
     const b=new Blob([JSON.stringify(appData,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='broker_data.json';a.click();showToast('Exported','success');
 });
@@ -422,13 +205,82 @@ function renderSidebar(){
 function navigate(h){appData.currentHash=h;saveUserData();renderSidebar();renderPage(h);document.getElementById('sidebar').classList.remove('open');}
 document.querySelectorAll('.role-btn').forEach(b=>b.addEventListener('click',function(){appData.activeRole=this.dataset.role;document.querySelectorAll('.role-btn').forEach(x=>x.classList.toggle('active',x.dataset.role===appData.activeRole));saveUserData();navigate(appData.activeRole==='realestate'?'realestate-dashboard':'mortgage-dashboard');}));
 
-// ─── Chart instances tracking ──────────────
-let chartInstances={};
-function destroyCharts(){Object.values(chartInstances).forEach(c=>c.destroy());chartInstances={};}
+// ─── Graph rendering (dependency-free SVG) ──────────────
+let chartRegistry={};
+function destroyGraphs(){Object.values(chartRegistry).forEach(el=>{if(el)el.innerHTML='';});chartRegistry={};}
+
+function svgNode(tag,attrs){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)n.setAttribute(k,String(attrs[k]));return n;}
+function drawBarGraph(host,labels,values,opts){
+    const o=opts||{},el=(typeof host==='string')?document.getElementById(host):host;
+    if(!el)return;
+    const W=600,H=260,padL=56,padB=36,padT=18;
+    const nums=values.map(v=>Number(v)||0),rawMax=Math.max(1,...nums);
+    const step=Math.max(1,Math.ceil(rawMax/4)),max=step*4;
+    const svg=svgNode('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',height:H,role:'img','aria-label':o.aria||'Bar graph'});
+    const plotW=W-padL-14,plotH=H-padT-padB,base=H-padB;
+    for(let i=0;i<=4;i++){
+        const y=padT+plotH-(plotH*i/4);
+        svg.appendChild(svgNode('line',{x1:padL,y1:y,x2:W-14,y2:y,stroke:'#E5E7EB','stroke-width':1}));
+        const t=svgNode('text',{x:padL-8,y:y+4,'text-anchor':'end','font-size':11,fill:'#6B7280'});
+        t.textContent=o.axisFmt?o.axisFmt(step*i):String(step*i);
+        svg.appendChild(t);
+    }
+    const n=Math.max(1,labels.length),slot=plotW/n,bw=Math.min(64,slot*0.62);
+    labels.forEach((lab,i)=>{
+        const v=nums[i]||0,h=v>0?Math.max(2,plotH*(v/max)):0,x=padL+slot*i+(slot-bw)/2,y=base-h;
+        svg.appendChild(svgNode('rect',{x:x,y:y,width:bw,height:h,fill:o.color||'#0A1628',rx:2}));
+        const vt=svgNode('text',{x:x+bw/2,y:y-6,'text-anchor':'middle','font-size':11,fill:'#1E1E1E'});
+        vt.textContent=o.valueFmt?o.valueFmt(v):String(v);
+        svg.appendChild(vt);
+        const lt=svgNode('text',{x:padL+slot*i+slot/2,y:base+16,'text-anchor':'middle','font-size':11,fill:'#6B7280'});
+        lt.textContent=lab;
+        svg.appendChild(lt);
+    });
+    svg.appendChild(svgNode('line',{x1:padL,y1:base,x2:W-14,y2:base,stroke:'#E5E7EB','stroke-width':1}));
+    el.innerHTML='';el.appendChild(svg);chartRegistry[el.id]=el;
+}
+function drawDonutGraph(host,labels,values,opts){
+    const o=opts||{},el=(typeof host==='string')?document.getElementById(host):host;
+    if(!el)return;
+    const nums=values.map(v=>Number(v)||0),total=nums.reduce((a,b)=>a+b,0);
+    const size=190,r=68,cx=95,cy=95,sw=26;
+    const svg=svgNode('svg',{viewBox:'0 0 190 190',width:size,height:size,role:'img','aria-label':o.aria||'Donut graph'});
+    if(total>0){
+        const C=2*Math.PI*r;let acc=0;
+        nums.forEach((v,i)=>{
+            if(v<=0)return;
+            const len=(v/total)*C;
+            svg.appendChild(svgNode('circle',{cx:cx,cy:cy,r:r,fill:'none',stroke:(o.colors&&o.colors[i])||'#0A1628','stroke-width':sw,'stroke-dasharray':len+' '+(C-len),'stroke-dashoffset':-acc,transform:'rotate(-90 '+cx+' '+cy+')'}));
+            acc+=len;
+        });
+        const ct=svgNode('text',{x:cx,y:cy+6,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#1E1E1E'});
+        ct.textContent=o.centerFmt?o.centerFmt(total):String(total);
+        svg.appendChild(ct);
+    }else{
+        svg.appendChild(svgNode('circle',{cx:cx,cy:cy,r:r,fill:'none',stroke:'#E5E7EB','stroke-width':sw}));
+        const ct=svgNode('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':12,fill:'#6B7280'});
+        ct.textContent='No data yet';svg.appendChild(ct);
+    }
+    const wrap=document.createElement('div');
+    wrap.style.cssText='display:flex;align-items:center;gap:16px;flex-wrap:wrap;';
+    wrap.appendChild(svg);
+    const legend=document.createElement('div');
+    labels.forEach((lab,i)=>{
+        const row=document.createElement('div');
+        row.style.cssText='font-size:12px;color:#6B7280;display:flex;align-items:center;gap:6px;';
+        const chip=document.createElement('span');
+        chip.style.cssText='width:10px;height:10px;border-radius:2px;display:inline-block;background:'+((o.colors&&o.colors[i])||'#0A1628')+';';
+        row.appendChild(chip);
+        row.appendChild(document.createTextNode(lab+': '+(o.valueFmt?o.valueFmt(nums[i]||0):String(nums[i]||0))));
+        legend.appendChild(row);
+    });
+    wrap.appendChild(legend);
+    el.innerHTML='';el.appendChild(wrap);chartRegistry[el.id]=el;
+}
 
 // ─── Page Renderer ─────────────────────────
 function renderPage(hash){
-    const main=document.getElementById('app-content');destroyCharts();main.innerHTML='';
+    const main=document.getElementById('app-content');destroyGraphs();main.innerHTML='';
     const f={
         'realestate-dashboard':renderReDash,'realestate-properties':renderProperties,'realestate-deals':renderDealsPipeline,
         'realestate-commission':renderCommission,'realestate-cma':renderCMA,'realestate-marketing':renderMarketing,
@@ -441,7 +293,7 @@ function renderPage(hash){
     };
     main.innerHTML=(f[hash]||renderReDash)();
     if(hash==='realestate-deals')attachDealEvents();
-    if(hash==='realestate-commission')setTimeout(initCommissionChart,50);
+    if(hash==='realestate-commission')setTimeout(initCommissionGraph,50);
     if(hash==='mortgage-calculator')setTimeout(updateMortgageCalc,50);
     if(hash==='documents')setTimeout(initDocumentEvents,50);
     attachPageEvents(hash);
@@ -458,21 +310,21 @@ function renderReDash(){
     const pipeVal=pipe.reduce((s,d)=>s+d.value,0);
     const closed=appData.deals.filter(d=>d.stage==='closed').length;
     const clients=appData.contacts.filter(c=>c.status==='Active').length;
+    setTimeout(()=>{const el=document.getElementById('pipeline-graph');if(!el)return;
+        const stages=['new-lead','contact-made','negotiation','under-contract','closed'];
+        const labels=['New Lead','Contact Made','Negotiation','Under Contract','Closed'];
+        const data=stages.map(s=>appData.deals.filter(d=>d.stage===s).reduce((sum,d)=>sum+d.value,0));
+        drawBarGraph(el,labels,data,{aria:'Pipeline value by stage',valueFmt:v=>'$'+Number(v).toLocaleString()});
+    },100);
     return `<h2>Real Estate Dashboard</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
-        <div class="card"><div class="metric-value" onclick="navigate('realestate-properties')">${activeL}</div>Active Listings<div style="font-size:12px;color:var(--muted);">↓ from last month</div></div>
+        <div class="card"><div class="metric-value" onclick="navigate('realestate-properties')">${activeL}</div>Active Listings<div style="font-size:12px;color:var(--muted);">across all listings</div></div>
         <div class="card"><div class="metric-value" onclick="navigate('realestate-deals')">${pipe.length}</div>Pipeline<div>$${(pipeVal/1e6).toFixed(1)}M</div></div>
         <div class="card"><div class="metric-value" onclick="navigate('reports')">${closed}</div>Closed</div>
         <div class="card"><div class="metric-value" onclick="navigate('clients')">${clients}</div>Active Clients</div>
     </div>
-    <div class="card"><h4>Pipeline Value by Stage</h4><canvas id="pipelineChart" style="max-height:250px;"></canvas></div>
+    <div class="card"><h4>Pipeline Value by Stage</h4><div id="pipeline-graph" class="graph-host"></div></div>
     ${renderDealsPipeline()}`;
-    setTimeout(()=>{const ctx=document.getElementById('pipelineChart');if(!ctx)return;
-        const stages=['new-lead','contact-made','negotiation','under-contract','closed'];
-        const labels=['New Lead','Contact Made','Negotiation','Under Contract','Closed'];
-        const data=stages.map(s=>appData.deals.filter(d=>d.stage===s).reduce((sum,d)=>sum+d.value,0));
-        chartInstances.pipeline=new Chart(ctx,{type:'bar',data:{labels,datasets:[{label:'Value ($)',data,backgroundColor:'#0A1628'}]},options:{responsive:true,maintainAspectRatio:true}});
-    },100);
 }
 function renderDealsPipeline(){
     const stages=['new-lead','contact-made','negotiation','under-contract','closed'];
@@ -500,17 +352,16 @@ function renderCommission(){
     return `<h2>Commission Calculator</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
         <div class="card"><div><label>Sale Price ($)</label><input type="number" id="comm-sale-price" value="450000"></div><div><label>Rate (%)</label><input type="number" id="comm-rate" value="3"></div><div><label>Agent Split (%)</label><input type="number" id="comm-agent-split" value="70"></div><button class="btn btn-accent" id="save-commission-btn">Save</button></div>
-        <div class="card"><h4>Results</h4><p>Net to Agent: <strong id="comm-net">$0</strong></p><canvas id="commChart" width="150" height="150"></canvas></div>
+        <div class="card"><h4>Results</h4><p>Net to Agent: <strong id="comm-net">$0</strong></p><div id="commission-graph" class="graph-host"></div></div>
     </div>
     <div class="card" style="margin-top:16px;"><h4>History</h4><div id="commission-history"></div></div>`;
 }
-function initCommissionChart(){
+function initCommissionGraph(){
     const price=parseFloat(document.getElementById('comm-sale-price')?.value)||0,rate=parseFloat(document.getElementById('comm-rate')?.value)||0,split=parseFloat(document.getElementById('comm-agent-split')?.value)||0;
     const total=price*rate/100,agent=total*split/100,broker=total-agent;
     document.getElementById('comm-net').textContent='$'+agent.toFixed(2);
-    const ctx=document.getElementById('commChart');if(!ctx)return;
-    if(chartInstances.comm)chartInstances.comm.destroy();
-    chartInstances.comm=new Chart(ctx,{type:'doughnut',data:{labels:['Agent','Broker'],datasets:[{data:[agent,broker],backgroundColor:['#1A7A6B','#0A1628']}]},options:{responsive:true,maintainAspectRatio:true,cutout:'70%',plugins:{legend:{display:false}}}});
+    const el=document.getElementById('commission-graph');if(!el)return;
+    drawDonutGraph(el,['Agent','Broker'],[agent,broker],{aria:'Commission split',colors:['#1A7A6B','#0A1628'],valueFmt:v=>'$'+Number(v).toFixed(2),centerFmt:v=>'$'+Number(v).toFixed(0)});
     const hist=document.getElementById('commission-history');if(hist)hist.innerHTML=appData.commissionHistory.length?`<table>${appData.commissionHistory.slice().reverse().map(h=>`<tr><td>${h.date}</td><td>$${h.price}</td><td>$${h.net}</td></tr>`).join('')}</table>`:'No history';
 }
 function renderCMA(){
@@ -523,19 +374,30 @@ function renderMarketing(){
         <div class="card" style="text-align:center;"><i class="fa-solid fa-print"></i><h4>Flyer</h4><button class="btn btn-sm btn-primary" onclick="openCampaignModal('flyer')">Create</button></div>
     </div>`;
 }
-window.openCampaignModal=function(t){openModal(`<h3>${t} Campaign</h3><button class="btn btn-accent" onclick="showToast('Launched!','success');closeModal();">Launch</button>`);};
+window.openCampaignModal=function(t){
+    const briefs={
+        email:'EMAIL CAMPAIGN\n\nSubject: Your move starts here\n\nHi [Client],\n\nI would love to help you find the right property. Are you free for a quick conversation this week?\n\nBest,\n[Your Name]',
+        social:'SOCIAL POST\n\nNew listing: [Address]\n\n[Price] - [Bed/Bath], [Key features]\n\nCome see it this weekend.',
+        flyer:'FLYER COPY\n\n[Address] - [Price]\n\n[Bed/Bath] | [Sq Ft] | [Key features]\n\nOpen house: [Date/Time]\n\n[Your Name] - [Phone]'
+    };
+    openModal('<h3>'+t+' Campaign</h3><div class="card"><textarea id="campaign-brief" rows="8" style="width:100%;">'+(briefs[t]||'')+'</textarea><div style="margin-top:8px;"><button class="btn btn-accent" id="copy-campaign-btn">Copy brief</button></div><p style="font-size:12px;color:var(--muted);margin-top:8px;">Copy this brief, then paste it into your own email client or listing tool. DealIQ Pro does not send anything for you.</p></div>');
+    document.getElementById('copy-campaign-btn')?.addEventListener('click',()=>{
+        const ta=document.getElementById('campaign-brief');
+        navigator.clipboard.writeText(ta?ta.value:'').then(()=>{showToast('Copied to clipboard','success');closeModal();}).catch(()=>showToast('Copy failed','error'));
+    });
+};
 function renderMoDash(){
     const active=appData.loans.filter(l=>!['Funded','Denied'].includes(l.status)).length;
     const uw=appData.loans.filter(l=>l.status==='Underwriting').length,closed=appData.loans.filter(l=>l.status==='Funded').length;
     const avg=active?(appData.loans.filter(l=>!['Denied'].includes(l.status)).reduce((s,l)=>s+l.rate,0)/active).toFixed(2):'0';
+    setTimeout(()=>{const el=document.getElementById('loan-graph');if(!el)return;const labels=['Active','Underwriting','Funded','Denied'];const data=labels.map(s=>appData.loans.filter(l=>l.status===s||(s==='Active'&&!['Funded','Denied'].includes(l.status))).length);drawBarGraph(el,labels,data,{aria:'Loans by status'});},100);
     return `<h2>Mortgage Dashboard</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
         <div class="card"><div class="metric-value">${active}</div>Active Loans</div>
         <div class="card"><div class="metric-value">${uw}</div>Underwriting</div>
         <div class="card"><div class="metric-value">${closed}</div>Closed</div>
         <div class="card"><div class="metric-value">${avg}%</div>Avg Rate</div>
-    </div><canvas id="loanChart" style="max-height:250px;"></canvas>
+    </div><div id="loan-graph" class="graph-host"></div>
     ${renderLoanPipeline()}`;
-    setTimeout(()=>{const ctx=document.getElementById('loanChart');if(ctx)chartInstances.loanChart=new Chart(ctx,{type:'bar',data:{labels:['Active','Underwriting','Funded','Denied'],datasets:[{label:'Loans',data:['Active','Underwriting','Funded','Denied'].map(s=>appData.loans.filter(l=>l.status===s||(s==='Active'&&!['Funded','Denied'].includes(l.status))).length),backgroundColor:'#0A1628'}]}});},100);
 }
 function renderLoanPipeline(){return `<h3>Loan Pipeline</h3><table><thead><tr><th>Borrower</th><th>Amount</th><th>Status</th></tr></thead><tbody>${appData.loans.map(l=>`<tr><td>${l.borrower}</td><td>$${l.amount}</td><td>${l.status}</td></tr>`).join('')}</tbody></table>`;}
 function renderMortgageCalc(){
@@ -560,7 +422,7 @@ function updateMortgageCalc(){
 }
 function renderRateSheet(){
     const rates=[{type:'Conventional',r15:'5.75',r20:'6.10',r30:'6.42'},{type:'FHA',r15:'5.50',r20:'5.85',r30:'6.15'}];
-    return `<h2>Rate Sheet</h2><table><thead><tr><th>Type</th><th>15yr</th><th>20yr</th><th>30yr</th></tr></thead><tbody>${rates.map(r=>`<tr><td>${r.type}</td><td>${r.r15}%</td><td>${r.r20}%</td><td>${r.r30}%</td></tr>`).join('')}</tbody></table>`;
+    return `<h2>Rate Sheet</h2><p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Sample rates for your own reference — always confirm current rates with your lender before quoting a client.</p><table><thead><tr><th>Type</th><th>15yr</th><th>20yr</th><th>30yr</th></tr></thead><tbody>${rates.map(r=>`<tr><td>${r.type}</td><td>${r.r15}%</td><td>${r.r20}%</td><td>${r.r30}%</td></tr>`).join('')}</tbody></table>`;
 }
 function renderPreQual(){return `<h2>Pre-Qualification</h2><div id="pq-step-1"><input id="pq-income" placeholder="Annual Income"><button id="pq-next-1">Next</button></div><div id="pq-step-2" style="display:none;"><input id="pq-debts" placeholder="Monthly Debts"><button id="pq-back-2">Back</button><button id="pq-next-2">Calculate</button></div><div id="pq-step-3" style="display:none;"><div id="pq-results"></div><button id="pq-save-btn">Save Lead</button></div>`;}
 function renderLenders(){
@@ -616,38 +478,38 @@ function renderReports(){
 function renderGenerators(){
     return `<h2>Copy Templates</h2>
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-        <span class="badge badge-teal">All 23 generators included</span>
+        <span class="badge badge-teal">23 copy templates included</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px;">`+
-        ['marketing','listing','followup','marketreport','objection','preapproval','consultation','cmasummary','probate','fsbo','rentalroi','divorce','luxury','shortsale','investor','firstbuyer','downsizing','staging','webuyhouses','proofoffunds','coldcall','banditsign','sellerscript'].map((t,i)=>`<button class="tab-btn ${i===0?'active':''}" onclick="switchGenTab(this,'${t}')">${t}</button>`).join('')+
+        [['marketing','Marketing Blurb'],['listing','Listing Description'],['followup','Follow-Up Sequence'],['marketreport','Market Report'],['objection','Objection Handler'],['preapproval','Pre-Approval Letter'],['consultation','Consultation Script'],['cmasummary','CMA Summary'],['probate','Probate Script'],['fsbo','FSBO Letter'],['rentalroi','Rental ROI'],['divorce','Divorce Script'],['luxury','Luxury Narrative'],['shortsale','Short Sale Script'],['investor','Investor Pitch'],['firstbuyer','First-Time Buyer Guide'],['downsizing','Downsizing Script'],['staging','Staging Checklist'],['propertybuyer','Property Buyer Letter'],['proofoffunds','Proof of Funds Letter'],['coldcall','Cold Call Script'],['signingservice','Signing Service Options'],['sellerscript','Seller Script']].map((t,i)=>`<button class="tab-btn ${i===0?'active':''}" onclick="switchGenTab(this,'${t[0]}')">${t[1]}</button>`).join('')+
         `</div><div id="generator-content"></div>`;
 }
 window.switchGenTab=function(btn,tab){
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
     const templates={
-        marketing:`<div class="card"><h4>Marketing</h4><select id="gen-contact"><option value="">Use contact</option>${appData.contacts.map(c=>`<option value="${c.name}">${c.name}</option>`).join('')}</select><input id="mg-address" value="1428 Elm St"><input id="mg-price" value="$425,000"><button class="btn btn-accent" id="generate-marketing-btn">Generate</button><div id="marketing-output" class="generated-output" style="margin-top:12px;"></div></div>`,
-        listing:`<div class="card"><h4>Listing</h4><input id="ld-address" value="1428 Elm St"><select id="ld-tone"><option>Luxury</option><option>Family</option><option>Investor</option></select><button class="btn btn-accent" id="generate-listing-btn">Generate</button><div id="listing-output" class="generated-output" style="margin-top:12px;"></div></div>`,
-        followup:`<div class="card"><h4>Follow-Up</h4><input id="fu-client" value="James"><input id="fu-property" value="1428 Elm St"><button class="btn btn-accent" id="generate-followup-btn">Generate</button><div id="followup-output" class="generated-output" style="margin-top:12px;"></div></div>`,
-        marketreport:`<div class="card"><h4>Market Report</h4><input id="mr-area" value="Austin, TX"><select id="mr-trend"><option>Seller's Market</option><option>Buyer's Market</option><option>Balanced</option></select><input id="mr-median" value="$425,000"><button class="btn btn-accent" id="generate-marketreport-btn">Generate</button><div id="marketreport-output" class="generated-output"></div></div>`,
-        objection:`<div class="card"><h4>Objection</h4><input id="obj-client" value="Maria"><select id="obj-type"><option value="price">Overpriced</option><option value="time">Just looking</option><option value="need">Need to think</option><option value="financing">Worried about financing</option></select><button class="btn btn-accent" id="generate-objection-btn">Generate</button><div id="objection-output" class="generated-output"></div></div>`,
-        preapproval:`<div class="card"><h4>Pre-Approval</h4><input id="pa-borrower" value="Maria Garcia"><input id="pa-loan-amount" value="$340,000"><input id="pa-lender" value="First National Bank"><button class="btn btn-accent" id="generate-pa-btn">Generate</button><div id="pa-output" class="generated-output"></div></div>`,
-        consultation:`<div class="card"><h4>Consultation</h4><input id="cons-client" value="James"><select id="cons-type"><option value="buyer">Buyer</option><option value="seller">Seller</option></select><button class="btn btn-accent" id="generate-cons-btn">Generate</button><div id="cons-output" class="generated-output"></div></div>`,
-        cmasummary:`<div class="card"><h4>CMA Summary</h4><input id="cma-subject" value="1428 Elm St"><input id="cma-est-value" value="$430,000"><button class="btn btn-accent" id="generate-cma-btn">Generate</button><div id="cma-output" class="generated-output"></div></div>`,
-        probate:`<div class="card"><h4>Probate Script</h4><input id="pr-client" value="Michael"><input id="pr-property" value="1234 Estate Ln"><button class="btn btn-accent" id="generate-probate-btn">Generate</button><div id="probate-output" class="generated-output"></div></div>`,
-        fsbo:`<div class="card"><h4>FSBO Letter</h4><input id="fsbo-seller" value="Robert"><input id="fsbo-address" value="5678 Oak St"><button class="btn btn-accent" id="generate-fsbo-btn">Generate</button><div id="fsbo-output" class="generated-output"></div></div>`,
-        rentalroi:`<div class="card"><h4>Rental ROI</h4><input id="roi-address" value="90 Rental Ave"><input id="roi-price" value="250000"><input id="roi-rent" value="2200"><button class="btn btn-accent" id="generate-roi-btn">Generate</button><div id="roi-output" class="generated-output"></div></div>`,
-        divorce:`<div class="card"><h4>Divorce Script</h4><input id="dv-client" value="Lisa"><input id="dv-property" value="12 Separation Ct"><button class="btn btn-accent" id="generate-divorce-btn">Generate</button><div id="divorce-output" class="generated-output"></div></div>`,
-        luxury:`<div class="card"><h4>Luxury Narrative</h4><input id="lux-address" value="1 Prestige Pt"><input id="lux-price" value="$2,500,000"><input id="lux-features" value="infinity pool, wine cellar"><button class="btn btn-accent" id="generate-luxury-btn">Generate</button><div id="luxury-output" class="generated-output"></div></div>`,
-        shortsale:`<div class="card"><h4>Short Sale</h4><input id="ss-client" value="Jennifer"><input id="ss-property" value="45 Underwater Ln"><button class="btn btn-accent" id="generate-shortsale-btn">Generate</button><div id="shortsale-output" class="generated-output"></div></div>`,
-        investor:`<div class="card"><h4>Investor Pitch</h4><input id="inv-client" value="Capital Partners"><input id="inv-property" value="1000 Commercial Blvd"><button class="btn btn-accent" id="generate-investor-btn">Generate</button><div id="investor-output" class="generated-output"></div></div>`,
-        firstbuyer:`<div class="card"><h4>First-Time Buyer</h4><input id="ftb-client" value="Amanda"><button class="btn btn-accent" id="generate-ftb-btn">Generate</button><div id="ftb-output" class="generated-output"></div></div>`,
-        downsizing:`<div class="card"><h4>Downsizing</h4><input id="down-client" value="Brian"><button class="btn btn-accent" id="generate-down-btn">Generate</button><div id="down-output" class="generated-output"></div></div>`,
-        staging:`<div class="card"><h4>Staging Checklist</h4><input id="staging-property" value="1428 Elm St"><button class="btn btn-accent" id="generate-staging-btn">Generate</button><div id="staging-output" class="generated-output"></div></div>`,
-        webuyhouses:`<div class="card"><h4>We Buy Houses</h4><input id="wbh-address" value="Austin, TX"><input id="wbh-name" value="John"><button class="btn btn-accent" id="generate-wbh-btn">Generate</button><div id="wbh-output" class="generated-output"></div></div>`,
-        proofoffunds:`<div class="card"><h4>Proof of Funds</h4><input id="pof-buyer" value="ABC Investments"><input id="pof-amount" value="$250,000"><button class="btn btn-accent" id="generate-pof-btn">Generate</button><div id="pof-output" class="generated-output"></div></div>`,
-        coldcall:`<div class="card"><h4>Cold Call</h4><input id="cc-seller" value="Mr. Smith"><button class="btn btn-accent" id="generate-cc-btn">Generate</button><div id="cc-output" class="generated-output"></div></div>`,
-        banditsign:`<div class="card"><h4>Bandit Sign</h4><input id="bs-phone" value="555-1234"><button class="btn btn-accent" id="generate-bs-btn">Generate</button><div id="bs-output" class="generated-output"></div></div>`,
-        sellerscript:`<div class="card"><h4>Seller Script</h4><input id="ss-name" value="Mrs. Johnson"><input id="ss-property" value="123 Main St"><button class="btn btn-accent" id="generate-ss-btn">Generate</button><div id="ss-output" class="generated-output"></div></div>`
+        marketing:`<div class="card"><h4>Marketing</h4><select id="gen-contact"><option value="">Use contact</option>${appData.contacts.map(c=>`<option value="${c.name}">${c.name}</option>`).join('')}</select><input id="mg-address" placeholder="Property address"><input id="mg-price" placeholder="Price"><button class="btn btn-accent" id="generate-marketing-btn">Generate</button><div id="marketing-output" class="generated-output" style="margin-top:12px;"></div></div>`,
+        listing:`<div class="card"><h4>Listing</h4><input id="ld-address" placeholder="Property address"><select id="ld-tone"><option>Luxury</option><option>Family</option><option>Investor</option></select><button class="btn btn-accent" id="generate-listing-btn">Generate</button><div id="listing-output" class="generated-output" style="margin-top:12px;"></div></div>`,
+        followup:`<div class="card"><h4>Follow-Up</h4><input id="fu-client" placeholder="Client name"><input id="fu-property" placeholder="Property address"><button class="btn btn-accent" id="generate-followup-btn">Generate</button><div id="followup-output" class="generated-output" style="margin-top:12px;"></div></div>`,
+        marketreport:`<div class="card"><h4>Market Report</h4><input id="mr-area" placeholder="City, State"><select id="mr-trend"><option>Seller's Market</option><option>Buyer's Market</option><option>Balanced</option></select><input id="mr-median" placeholder="Median price"><button class="btn btn-accent" id="generate-marketreport-btn">Generate</button><div id="marketreport-output" class="generated-output"></div></div>`,
+        objection:`<div class="card"><h4>Objection</h4><input id="obj-client" placeholder="Client name"><select id="obj-type"><option value="price">Overpriced</option><option value="time">Just looking</option><option value="need">Need to think</option><option value="financing">Worried about financing</option></select><button class="btn btn-accent" id="generate-objection-btn">Generate</button><div id="objection-output" class="generated-output"></div></div>`,
+        preapproval:`<div class="card"><h4>Pre-Approval</h4><input id="pa-borrower" placeholder="Borrower name"><input id="pa-loan-amount" placeholder="Approved amount"><input id="pa-lender" placeholder="Lender name"><button class="btn btn-accent" id="generate-pa-btn">Generate</button><div id="pa-output" class="generated-output"></div></div>`,
+        consultation:`<div class="card"><h4>Consultation</h4><input id="cons-client" placeholder="Client name"><select id="cons-type"><option value="buyer">Buyer</option><option value="seller">Seller</option></select><button class="btn btn-accent" id="generate-cons-btn">Generate</button><div id="cons-output" class="generated-output"></div></div>`,
+        cmasummary:`<div class="card"><h4>CMA Summary</h4><input id="cma-subject" placeholder="Subject property"><input id="cma-est-value" placeholder="Estimated value"><button class="btn btn-accent" id="generate-cma-btn">Generate</button><div id="cma-output" class="generated-output"></div></div>`,
+        probate:`<div class="card"><h4>Probate Script</h4><input id="pr-client" placeholder="Client name"><input id="pr-property" placeholder="Property address"><button class="btn btn-accent" id="generate-probate-btn">Generate</button><div id="probate-output" class="generated-output"></div></div>`,
+        fsbo:`<div class="card"><h4>FSBO Letter</h4><input id="fsbo-seller" placeholder="Seller name"><input id="fsbo-address" placeholder="Property address"><button class="btn btn-accent" id="generate-fsbo-btn">Generate</button><div id="fsbo-output" class="generated-output"></div></div>`,
+        rentalroi:`<div class="card"><h4>Rental ROI</h4><input id="roi-address" placeholder="Property address"><input id="roi-price" placeholder="Purchase price"><input id="roi-rent" placeholder="Monthly rent"><button class="btn btn-accent" id="generate-roi-btn">Generate</button><div id="roi-output" class="generated-output"></div></div>`,
+        divorce:`<div class="card"><h4>Divorce Script</h4><input id="dv-client" placeholder="Client name"><input id="dv-property" placeholder="Property address"><button class="btn btn-accent" id="generate-divorce-btn">Generate</button><div id="divorce-output" class="generated-output"></div></div>`,
+        luxury:`<div class="card"><h4>Luxury Narrative</h4><input id="lux-address" placeholder="Property address"><input id="lux-price" placeholder="Price"><input id="lux-features" placeholder="Key features"><button class="btn btn-accent" id="generate-luxury-btn">Generate</button><div id="luxury-output" class="generated-output"></div></div>`,
+        shortsale:`<div class="card"><h4>Short Sale</h4><input id="ss-client" placeholder="Client name"><input id="ss-property" placeholder="Property address"><button class="btn btn-accent" id="generate-shortsale-btn">Generate</button><div id="shortsale-output" class="generated-output"></div></div>`,
+        investor:`<div class="card"><h4>Investor Pitch</h4><input id="inv-client" placeholder="Investor name"><input id="inv-property" placeholder="Property address"><button class="btn btn-accent" id="generate-investor-btn">Generate</button><div id="investor-output" class="generated-output"></div></div>`,
+        firstbuyer:`<div class="card"><h4>First-Time Buyer</h4><input id="ftb-client" placeholder="Client name"><button class="btn btn-accent" id="generate-ftb-btn">Generate</button><div id="ftb-output" class="generated-output"></div></div>`,
+        downsizing:`<div class="card"><h4>Downsizing</h4><input id="down-client" placeholder="Client name"><button class="btn btn-accent" id="generate-down-btn">Generate</button><div id="down-output" class="generated-output"></div></div>`,
+        staging:`<div class="card"><h4>Staging Checklist</h4><input id="staging-property" placeholder="Property address"><button class="btn btn-accent" id="generate-staging-btn">Generate</button><div id="staging-output" class="generated-output"></div></div>`,
+        propertybuyer:`<div class="card"><h4>Property Buyer Letter</h4><input id="wbh-address" placeholder="City, State"><input id="wbh-name" placeholder="Your name"><button class="btn btn-accent" id="generate-wbh-btn">Generate</button><div id="wbh-output" class="generated-output"></div></div>`,
+        proofoffunds:`<div class="card"><h4>Proof of Funds</h4><input id="pof-buyer" placeholder="Buyer name"><input id="pof-amount" placeholder="Available funds"><button class="btn btn-accent" id="generate-pof-btn">Generate</button><div id="pof-output" class="generated-output"></div></div>`,
+        coldcall:`<div class="card"><h4>Cold Call</h4><input id="cc-seller" placeholder="Seller name"><button class="btn btn-accent" id="generate-cc-btn">Generate</button><div id="cc-output" class="generated-output"></div></div>`,
+        signingservice:`<div class="card"><h4>Signing Service Options</h4><input id="bs-phone" placeholder="Phone number"><button class="btn btn-accent" id="generate-bs-btn">Generate</button><div id="bs-output" class="generated-output"></div></div>`,
+        sellerscript:`<div class="card"><h4>Seller Script</h4><input id="ss-name" placeholder="Seller name"><input id="ss-property" placeholder="Property address"><button class="btn btn-accent" id="generate-ss-btn">Generate</button><div id="ss-output" class="generated-output"></div></div>`
     };
     document.getElementById('generator-content').innerHTML=templates[tab]||'';
     attachGenEvents();
@@ -656,11 +518,9 @@ window.switchGenTab=function(btn,tab){
 // ─── ENHANCED GENERATOR OUTPUTS (rich, detailed) ───
 function attachGenEvents(){
     function addCopyBtn(id){const d=document.getElementById(id);if(!d)return;const b=document.createElement('button');b.textContent='📋 Copy';b.className='copy-btn';b.onclick=()=>{const t=d.innerText.replace('📋 Copy','').trim();navigator.clipboard.writeText(t).then(()=>showToast('Copied','success'));appData.templates.push({title:'Generated',content:t,date:new Date().toISOString()});saveUserData();};d.appendChild(b);}
-    function trackGen(){if(!checkFeature('aiGens')){showUpgradeModal('copy templates');return false;}incrementUsage('aiGens');return true;}
 
     // ── MARKETING ─────────────────
     document.getElementById('generate-marketing-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('gen-contact')?.value||'Prospect',a=document.getElementById('mg-address').value,p=document.getElementById('mg-price').value;
         const out=`🌟 JUST LISTED – ${a} 🌟
 📌 PRICE: ${p}
@@ -680,7 +540,6 @@ function attachGenEvents(){
 
     // ── LISTING DESCRIPTION ──────
     document.getElementById('generate-listing-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const a=document.getElementById('ld-address').value,t=document.getElementById('ld-tone').value;
         let desc='';
         if(t==='Luxury') desc=`Experience refined elegance at ${a}. This architectural masterpiece offers soaring ceilings, custom millwork, a chef's kitchen with Wolf & Sub-Zero appliances, and a resort-style pool. Every detail has been meticulously curated for the discerning buyer.`;
@@ -691,7 +550,6 @@ function attachGenEvents(){
 
     // ── FOLLOW‑UP SEQUENCE ────────
     document.getElementById('generate-followup-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('fu-client').value,p=document.getElementById('fu-property').value;
         document.getElementById('followup-output').innerHTML=`
 <strong>5-Day Follow‑Up Sequence for ${c} – ${p}</strong>
@@ -720,7 +578,6 @@ Hi ${c}, I’m here to help whenever you’re ready. If your plans have changed,
 
     // ── MARKET REPORT ─────────────
     document.getElementById('generate-marketreport-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const a=document.getElementById('mr-area').value,t=document.getElementById('mr-trend').value,m=document.getElementById('mr-median').value;
         document.getElementById('marketreport-output').innerHTML=`
 <strong>Market Report – ${a}</strong><br><br>
@@ -736,11 +593,10 @@ Contact me for a personalised analysis.`;
 
     // ── OBJECTION HANDLER ─────────
     document.getElementById('generate-objection-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('obj-client').value,t=document.getElementById('obj-type').value;
         const replies={
             price:`<b>Handling "It’s overpriced" with ${c}</b><br><br>
-"${c}, I appreciate your honesty. Let’s look at the comparable sales I pulled. This property is actually priced ${m} below similar homes in the area. Additionally, the seller is motivated and may consider a reasonable offer. Would you be open to viewing it again with fresh eyes?"`,
+"${c}, I appreciate your honesty. Let’s look at the comparable sales I pulled. This property is actually priced below similar homes in the area. Additionally, the seller is motivated and may consider a reasonable offer. Would you be open to viewing it again with fresh eyes?"`,
             time:`<b>Handling "Just looking" with ${c}</b><br><br>
 "No problem at all, ${c}! It’s smart to explore options. I’m here to help you understand the market without any pressure. What’s your ideal timeline for making a move? I’ll keep an eye out for properties that match your timing."`,
             need:`<b>Handling "Need to think about it" with ${c}</b><br><br>
@@ -753,7 +609,6 @@ Contact me for a personalised analysis.`;
 
     // ── PRE‑APPROVAL LETTER ───────
     document.getElementById('generate-pa-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const b=document.getElementById('pa-borrower').value,l=document.getElementById('pa-loan-amount').value,len=document.getElementById('pa-lender').value;
         document.getElementById('pa-output').innerHTML=`
 <strong>PRE‑APPROVAL LETTER</strong><br><br>
@@ -769,7 +624,6 @@ ${len}`;
 
     // ── CONSULTATION SCRIPT ───────
     document.getElementById('generate-cons-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('cons-client').value,t=document.getElementById('cons-type').value;
         const script=t==='buyer'?
 `<b>Buyer Consultation Script – ${c}</b><br><br>
@@ -789,7 +643,6 @@ ${len}`;
 
     // ── CMA SUMMARY ────────────────
     document.getElementById('generate-cma-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const s=document.getElementById('cma-subject').value,e=document.getElementById('cma-est-value').value;
         document.getElementById('cma-output').innerHTML=`
 <strong>CMA Summary – ${s}</strong><br><br>
@@ -802,7 +655,6 @@ This estimate is based on recent sales of similar size and condition. Adjustment
 
     // ── PROBATE SCRIPT ─────────────
     document.getElementById('generate-probate-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('pr-client').value,p=document.getElementById('pr-property').value;
         document.getElementById('probate-output').innerHTML=`
 <b>Probate Script – ${c}</b><br><br>
@@ -812,7 +664,6 @@ This estimate is based on recent sales of similar size and condition. Adjustment
 
     // ── FSBO LETTER ────────────────
     document.getElementById('generate-fsbo-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const s=document.getElementById('fsbo-seller').value,a=document.getElementById('fsbo-address').value;
         document.getElementById('fsbo-output').innerHTML=`
 <b>FSBO Letter – ${s}</b><br><br>
@@ -822,7 +673,6 @@ This estimate is based on recent sales of similar size and condition. Adjustment
 
     // ── RENTAL ROI ─────────────────
     document.getElementById('generate-roi-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const addr=document.getElementById('roi-address').value,price=parseFloat(document.getElementById('roi-price').value),rent=parseFloat(document.getElementById('roi-rent').value);
         const annual=rent*12,roi=price?((annual/price)*100).toFixed(2):0,cashFlow=annual*0.6/12;
         document.getElementById('roi-output').innerHTML=`
@@ -839,7 +689,6 @@ Recommend moving forward with inspection and financing.`;
 
     // ── DIVORCE SCRIPT ─────────────
     document.getElementById('generate-divorce-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('dv-client').value,p=document.getElementById('dv-property').value;
         document.getElementById('divorce-output').innerHTML=`
 <b>Divorce Sale Script – ${c}</b><br><br>
@@ -849,7 +698,6 @@ Recommend moving forward with inspection and financing.`;
 
     // ── LUXURY NARRATIVE ──────────
     document.getElementById('generate-luxury-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const a=document.getElementById('lux-address').value,p=document.getElementById('lux-price').value,f=document.getElementById('lux-features').value;
         document.getElementById('luxury-output').innerHTML=`
 <strong>Luxury Narrative – ${a}</strong><br><br>
@@ -859,7 +707,6 @@ Recommend moving forward with inspection and financing.`;
 
     // ── SHORT SALE SCRIPT ──────────
     document.getElementById('generate-shortsale-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('ss-client').value,p=document.getElementById('ss-property').value;
         document.getElementById('shortsale-output').innerHTML=`
 <b>Short Sale Script – ${c}</b><br><br>
@@ -869,7 +716,6 @@ Recommend moving forward with inspection and financing.`;
 
     // ── INVESTOR PITCH ─────────────
     document.getElementById('generate-investor-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const inv=document.getElementById('inv-client').value,prop=document.getElementById('inv-property').value;
         document.getElementById('investor-output').innerHTML=`
 <b>Investor Pitch – ${prop}</b><br><br>
@@ -884,7 +730,6 @@ Target investor: ${inv}. Let’s schedule a property tour.`;
 
     // ── FIRST‑TIME BUYER GUIDE ────
     document.getElementById('generate-ftb-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('ftb-client').value;
         document.getElementById('ftb-output').innerHTML=`
 <strong>First‑Time Buyer Guide – ${c}</strong><br><br>
@@ -900,7 +745,6 @@ I’ll be with you every step of the way. Welcome home!`;
 
     // ── DOWNSIZING SCRIPT ──────────
     document.getElementById('generate-down-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const c=document.getElementById('down-client').value;
         document.getElementById('down-output').innerHTML=`
 <strong>Downsizing Script – ${c}</strong><br><br>
@@ -910,7 +754,6 @@ I’ll be with you every step of the way. Welcome home!`;
 
     // ── STAGING CHECKLIST ──────────
     document.getElementById('generate-staging-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const p=document.getElementById('staging-property').value;
         document.getElementById('staging-output').innerHTML=`
 <strong>Home Staging Checklist – ${p}</strong><br>
@@ -927,12 +770,11 @@ I’ll be with you every step of the way. Welcome home!`;
         addCopyBtn('staging-output');
     });
 
-    // ── WE BUY HOUSES ──────────────
+    // ── PROPERTY BUYER LETTER ───────
     document.getElementById('generate-wbh-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const a=document.getElementById('wbh-address').value,n=document.getElementById('wbh-name').value;
         document.getElementById('wbh-output').innerHTML=`
-<b>We Buy Houses Letter</b><br><br>
+<b>Property Buyer Letter</b><br><br>
 Dear Homeowner,<br><br>
 My name is ${n} and I’m actively looking to purchase a property in the ${a} area. I can make a fair cash offer and close in as little as 7 days – no repairs, no commissions, no fees. This is a straightforward sale with no hassle.<br><br>
 If you’re considering selling, please give me a call. Even if you’re not ready now, I’d be happy to answer any questions.<br><br>
@@ -943,7 +785,6 @@ ${n}`;
 
     // ── PROOF OF FUNDS ─────────────
     document.getElementById('generate-pof-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const b=document.getElementById('pof-buyer').value,a=document.getElementById('pof-amount').value;
         document.getElementById('pof-output').innerHTML=`
 <b>Proof of Funds Letter</b><br><br>
@@ -956,7 +797,6 @@ Sincerely,<br>
 
     // ── COLD CALL SCRIPT ───────────
     document.getElementById('generate-cc-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const s=document.getElementById('cc-seller').value;
         document.getElementById('cc-output').innerHTML=`
 <strong>Cold Call Script – ${s}</strong><br><br>
@@ -964,21 +804,19 @@ Sincerely,<br>
         addCopyBtn('cc-output');
     });
 
-    // ── BANDIT SIGN ────────────────
+    // ── SIGNING SERVICE ─────────────
     document.getElementById('generate-bs-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const p=document.getElementById('bs-phone').value;
         document.getElementById('bs-output').innerHTML=`
-<b>Bandit Sign Options:</b><br><br>
-1. 🏠 WE BUY HOUSES<br>Cash • As‑Is • Close Fast<br>📞 ${p}<br><br>
-2. 🔑 Sell Your Home Fast<br>No Repairs Needed<br>Call Today: ${p}<br><br>
-3. 💰 Cash for Your Home<br>Any Condition • Any Situation<br>${p}`;
+<b>Signing Service Options:</b><br><br>
+1. 🏠 PROPERTY BUYERS<br>Cash • As‑Is • Close Fast<br>📞 ${p}<br><br>
+2. 🔑 SELL YOUR HOME FAST<br>No Repairs Needed<br>Call Today: ${p}<br><br>
+3. 💰 CASH FOR YOUR HOME<br>Any Condition • Any Situation<br>${p}`;
         addCopyBtn('bs-output');
     });
 
     // ── SELLER SCRIPT ──────────────
     document.getElementById('generate-ss-btn')?.addEventListener('click',()=>{
-        if(!trackGen())return;
         const n=document.getElementById('ss-name').value,p=document.getElementById('ss-property').value;
         document.getElementById('ss-output').innerHTML=`
 <strong>Seller Negotiation Script – ${n}</strong><br><br>
@@ -1034,6 +872,21 @@ function renderAdvancedAnalytics(){
         const m=d.closeDate?new Date(d.closeDate).toLocaleDateString('en',{month:'short',year:'numeric'}):'Unknown';
         monthlyData[m]=(monthlyData[m]||0)+(d.commission||d.value*0.03);
     });
+    setTimeout(()=>{
+        const rel=document.getElementById('revenue-graph');
+        if(rel){
+            const months=Object.keys(monthlyData);
+            const vals=Object.values(monthlyData);
+            drawBarGraph(rel,months,vals,{aria:'Revenue by month',color:'#1A7A6B',valueFmt:v=>'$'+Number(v).toLocaleString()});
+        }
+        const sel=document.getElementById('stage-graph');
+        if(sel){
+            const stages=['new-lead','contact-made','negotiation','under-contract','closed'];
+            const labels=['New Lead','Contact Made','Negotiation','Under Contract','Closed'];
+            const counts=stages.map(s=>deals.filter(d=>d.stage===s).length);
+            drawDonutGraph(sel,labels,counts,{aria:'Deals by stage',colors:['#3B82F6','#F59E0B','#8B5CF6','#10B981','#0A1628']});
+        }
+    },100);
     return `<h2>Advanced Analytics</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
         <div class="card"><div class="metric-value">$${totalRev.toLocaleString(undefined,{maximumFractionDigits:0})}</div>Total Revenue</div>
@@ -1044,8 +897,8 @@ function renderAdvancedAnalytics(){
         <div class="card"><div class="metric-value">${deals.length}</div>Total Pipeline</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
-        <div class="card"><h4>Revenue by Month</h4><canvas id="revenueChart" style="max-height:250px;"></canvas></div>
-        <div class="card"><h4>Deals by Stage</h4><canvas id="stageChart" style="max-height:250px;"></canvas></div>
+        <div class="card"><h4>Revenue by Month</h4><div id="revenue-graph" class="graph-host"></div></div>
+        <div class="card"><h4>Deals by Stage</h4><div id="stage-graph" class="graph-host"></div></div>
     </div>
     <div class="card" style="margin-top:16px;">
         <h4>Revenue Breakdown</h4>
@@ -1054,21 +907,6 @@ function renderAdvancedAnalytics(){
             <tbody>${Object.entries(monthlyData).map(([m,v])=>`<tr><td style="padding:8px;">${m}</td><td style="text-align:right;padding:8px;">$${v.toLocaleString(undefined,{maximumFractionDigits:0})}</td></tr>`).join('')}</tbody>
         </table>
     </div>`;
-    setTimeout(()=>{
-        const rctx=document.getElementById('revenueChart');
-        if(rctx){
-            const months=Object.keys(monthlyData);
-            const vals=Object.values(monthlyData);
-            chartInstances.revenue=new Chart(rctx,{type:'bar',data:{labels:months,datasets:[{label:'Revenue ($)',data:vals,backgroundColor:'#1A7A6B'}]},options:{responsive:true,maintainAspectRatio:true}});
-        }
-        const sctx=document.getElementById('stageChart');
-        if(sctx){
-            const stages=['new-lead','contact-made','negotiation','under-contract','closed'];
-            const labels=['New Lead','Contact Made','Negotiation','Under Contract','Closed'];
-            const counts=stages.map(s=>deals.filter(d=>d.stage===s).length);
-            chartInstances.stage=new Chart(sctx,{type:'doughnut',data:{labels,datasets:[{data:counts,backgroundColor:['#3B82F6','#F59E0B','#8B5CF6','#10B981','#0A1628']}]},options:{responsive:true,maintainAspectRatio:true}});
-        }
-    },100);
 }
 
 // ─── RENDER API & INTEGRATIONS ─────────────
@@ -1185,7 +1023,6 @@ function renderTools(){
 function attachPageEvents(hash){
     // Add listing
     document.getElementById('add-listing-btn')?.addEventListener('click',()=>{
-        if(!checkFeature('properties')){showUpgradeModal('properties');return;}
         openModal(`<h3>Add Property</h3>
         <form id="add-property-form">
             <div><label>Address</label><input id="prop-address" required></div>
@@ -1208,7 +1045,6 @@ function attachPageEvents(hash){
 
     // Add contact
     document.getElementById('add-contact-btn')?.addEventListener('click',()=>{
-        if(!checkFeature('clients')){showUpgradeModal('clients');return;}
         openModal(`<h3>Add Contact</h3>
         <form id="add-contact-form">
             <div><label>Name</label><input id="contact-name" required></div>
@@ -1271,7 +1107,7 @@ function attachPageEvents(hash){
         const price=parseFloat(document.getElementById('comm-sale-price')?.value)||0,rate=parseFloat(document.getElementById('comm-rate')?.value)||0,split=parseFloat(document.getElementById('comm-agent-split')?.value)||0;
         const total=price*rate/100,agent=total*split/100;
         appData.commissionHistory.push({date:new Date().toISOString().split('T')[0],price,net:agent.toFixed(2)});
-        pushUndo();saveUserData();initCommissionChart();showToast('Commission saved','success');
+        pushUndo();saveUserData();initCommissionGraph();showToast('Commission saved','success');
     });
 
     // Pre-qual steps
@@ -1374,7 +1210,6 @@ function attachPageEvents(hash){
 
     // Enterprise: Add workflow
     document.getElementById('add-workflow-btn')?.addEventListener('click',()=>{
-        if(!checkFeature('workflows')){showUpgradeModal('workflows');return;}
         openModal(`<h3>Create Workflow</h3>
         <form id="add-workflow-form">
             <div><label>Name</label><input id="workflow-name" required></div>
@@ -1432,7 +1267,6 @@ function attachPageEvents(hash){
 
 // ─── WORKFLOW HELPER ───────────────────────
 window.createWorkflow=function(name,trigger,action){
-    if(!checkFeature('workflows')){showUpgradeModal('workflows');return;}
     if(!appData.workflows)appData.workflows=[];
     const exists=appData.workflows.find(w=>w.name===name);
     if(exists){showToast('Workflow already exists','warning');return;}
@@ -1440,19 +1274,18 @@ window.createWorkflow=function(name,trigger,action){
     pushUndo();saveUserData();renderPage('enterprise-workflows');showToast(`Workflow "${name}" created`,'success');
 };
 
-// ─── CHECKOUT (Gumroad) ─────────────────────
-window.checkout=async function(plan){ window.location.href=GUMROAD_URL; };
 
 // ─── Initialize ────────────────────────────
-document.getElementById('login-screen').style.display='flex';
-document.getElementById('main-app').style.display='none';
+loadUserData();
+document.getElementById('main-app').style.display='block';
+applyDarkMode();renderSidebar();navigate(appData.currentHash);checkOnboarding();
 
 // ─── Onboarding Flow ───────────────────────
 function showOnboarding(){
     const steps=[
         {title:'Welcome to DealIQ Pro! 🏠',content:'This is your all-in-one platform for managing deals, clients, and growing your brokerage.',icon:'🏠'},
         {title:'Deals Pipeline 📊',content:'Track deals from lead to close with our visual Kanban board. Drag and drop deals between stages.',icon:'📊'},
-        {title:'Content Templates 🤖',content:'Generate listing descriptions, market reports, follow-up sequences, and 20+ more templates in seconds.',icon:'🤖'},
+        {title:'Copy Templates 📝',content:'Fill in the blanks for listing descriptions, market reports, follow-up sequences and more. 23 templates in all, every one of them offline.',icon:'📝'},
         {title:'Mortgage Calculator 🧮',content:'Full mortgage calculator with amortization, pre-qualification, and rate sheets for your clients.',icon:'🧮'},
         {title:'Team Management 👥',content:'Add team members, assign roles, and track activity. Perfect for brokerages of any size.',icon:'👥'},
         {title:'You\'re All Set! 🎉',content:'Start by adding your first property or deal. Click the sidebar to explore all features.',icon:'🎉'}
@@ -1483,8 +1316,7 @@ function showOnboarding(){
     renderStep();
 }
 
-// Show onboarding for new users after login
-const origLogin=window._origLoginHandler;
+// Onboarding runs on first load - there is no login
 function checkOnboarding(){
     if(!appData.onboarded&&appData.properties.length===0&&appData.deals.length===0){
         setTimeout(()=>showOnboarding(),500);
@@ -1523,16 +1355,16 @@ function renderHelp(){
             <a href="mailto:support@diverseinc.net" class="btn btn-sm btn-primary" style="margin-top:8px;">Send Email</a>
         </div>
         <div class="card" style="text-align:center;">
-            <i class="fa-brands fa-twitter" style="font-size:24px;color:var(--teal);margin-bottom:8px;"></i>
-            <h4>Twitter</h4>
-            <p style="font-size:12px;color:var(--muted);">@DealIQPro</p>
-            <a href="https://twitter.com/DealIQPro" target="_blank" class="btn btn-sm btn-primary" style="margin-top:8px;">Follow</a>
+            <i class="fa-solid fa-rotate-left" style="font-size:24px;color:var(--teal);margin-bottom:8px;"></i>
+            <h4>Refunds</h4>
+            <p style="font-size:12px;color:var(--muted);">30 days, no questions asked</p>
+            <a href="https://dealiq.diverseindustriesinc.com/terms.html" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="margin-top:8px;">Read the policy</a>
         </div>
         <div class="card" style="text-align:center;">
             <i class="fa-solid fa-book" style="font-size:24px;color:var(--teal);margin-bottom:8px;"></i>
             <h4>Documentation</h4>
-            <p style="font-size:12px;color:var(--muted);">docs.diverseindustriesinc.com</p>
-            <a href="#" class="btn btn-sm btn-primary" style="margin-top:8px;">Coming Soon</a>
+            <p style="font-size:12px;color:var(--muted);">dealiq.diverseindustriesinc.com/help.html</p>
+            <a href="https://dealiq.diverseindustriesinc.com/help.html" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="margin-top:8px;">Open the guide</a>
         </div>
     </div>
     <div class="card" style="margin-top:16px;">
@@ -1541,47 +1373,11 @@ function renderHelp(){
             <p><strong>Q: Is my data secure?</strong><br>A: Yes! All data is stored locally in your browser. Nothing is sent to our servers.</p>
             <p><strong>Q: Can I export my data?</strong><br>A: Yes! Click the Export button in the top bar to download all your data as JSON.</p>
             <p><strong>Q: How do I add team members?</strong><br>A: Go to Team in the sidebar. There are no seat limits.</p>
-            <p><strong>Q: How do I get DealIQ Pro?</strong><br>A: Click the DealIQ Pro badge in the top bar, or go to the pricing page. It's a one-time $39 purchase on Gumroad — no subscription, no renewal.</p>
+            <p><strong>Q: What do I get?</strong><br>A: The whole app in one self-contained HTML file of about 112 KB. Save it, open it in any modern browser, and it works offline. No account, no subscription, no renewal.</p>
             <p><strong>Q: Can I use this on mobile?</strong><br>A: Yes! The app is fully responsive and works on all devices.</p>
         </div>
     </div>`;
 }
-</script>
-<script>
-// Purchase confirmation (2026-10-03).
-// If the buyer lands here with a purchase-session reference, we verify it
-// SERVER-side against the payment endpoint and, if it is genuinely
-// paid, that endpoint notifies Anthony. This is what turns a silent payment
-// into a recorded sale. Without it, money could arrive unnoticed.
-(function(){
-    var m = /[?&]session=(cs_[A-Za-z0-9_]+)/.exec(window.location.search);
-    if(!m) return;
-    var sessionId = m[1];
-    var bar = document.createElement('div');
-    bar.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;padding:14px 20px;'
-        + 'text-align:center;font:600 15px/1.4 system-ui,sans-serif;background:#0f172a;color:#fff';
-    bar.textContent = 'Confirming your payment...';
-    document.body.appendChild(bar);
-
-    function finish(ok, msg){
-        bar.style.background = ok ? '#065f46' : '#7f1d1d';
-        bar.textContent = msg;
-        if(ok){ setTimeout(function(){ bar.remove(); }, 6000); }
-    }
-
-    fetch('https://broker-platform-khaki.vercel.app/api/verify?session=' + encodeURIComponent(sessionId))
-        .then(function(r){ return r.json(); })
-        .then(function(d){
-            if(d && d.paid){
-                finish(true, 'Payment confirmed - welcome to DealIQ Pro. Check your email for details.');
-            }else{
-                finish(false, 'We could not confirm that payment yet. If you were charged, email support@diverseinc.net and we will sort it immediately.');
-            }
-        })
-        .catch(function(){
-            finish(false, 'Could not reach the payment service. If you were charged, email support@diverseinc.net.');
-        });
-})();
 </script>
 </body>
 </html>
