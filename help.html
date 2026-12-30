@@ -32,6 +32,7 @@
         .contact-link{padding:12px 24px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);font-weight:600;transition:all .2s}
         .contact-link:hover{border-color:var(--teal);color:var(--teal)}
         footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px;border-top:1px solid var(--border);margin-top:60px}
+        @media(max-width:768px){.steps{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
@@ -43,31 +44,40 @@
                 <a href="landing.html" class="toggle-btn" style="text-decoration:none">← Back</a>
             </div>
         </div>
-        
+
         <input type="text" class="search" placeholder="🔍 Search for help..." id="searchInput" oninput="filterFAQs()">
-        
+        <p style="color:var(--muted);font-size:14px;margin:-16px 0 24px">These instructions are for the <strong>$39 DealIQ Pro download</strong> — one self-contained HTML file of about 113 KB that you save to your own computer and open in a browser. There is no account, no subscription and no renewal. The free web tools on our site (the calculators, forms, buyer list, direct mail and SMS/email templates) are covered at the bottom of this page.</p>
+
         <div class="category">
             <h2>🚀 Getting Started</h2>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">How do I set up access?</div>
-                <div class="faq-body">DealIQ Pro runs on your own device, so there is no online account to create. Click "Open App", select "admin" from the dropdown and sign in with the default passcode D3al!Q2026 — you can change it in Settings once you are in. Your passcode and your data stay in your own browser.</div>
+                <div class="faq-body">There is no access to set up. DealIQ Pro is a single HTML file: save it to your computer and open it in any modern browser — it starts the moment the file opens. There is no account to create and nothing you have to enter before you get in. On your very first open a short walkthrough introduces the main areas; click Skip if you would rather not read it.</div>
             </div>
             <div class="faq">
-                <div class="faq-header" onclick="toggleFAQ(this)">How do I add my first deal?</div>
-                <div class="faq-body">Go to "My Deals" → Click "+ Add Deal" → Fill in the property details, price, ARV, and repairs → Click Save. Your deal is now tracked!</div>
+                <div class="faq-header" onclick="toggleFAQ(this)">What are the menu items?</div>
+                <div class="faq-body">The sidebar changes with the mode you are in. The switcher in the top bar toggles between the two. <strong>Real Estate mode:</strong> Dashboard, Properties, Deals Pipeline, Clients, Calendar, Commission, CMA, Docs, Marketing, Referrals, Reports, Templates, Help, Tools, Team, Analytics, API, Workflows. <strong>Mortgage mode:</strong> Dashboard, Loan Pipeline, Clients, Mortgage Calc, Rates, Pre-Qual, Lenders, Calendar, Docs, Referrals, Reports, Templates, Help, Tools, Team, Analytics, API, Workflows. There is no Settings page — everything is on those lists.</div>
+            </div>
+            <div class="faq">
+                <div class="faq-header" onclick="toggleFAQ(this)">How do I add my first listing?</div>
+                <div class="faq-body">Go to <strong>Properties</strong> in the sidebar → <strong>Add Listing</strong> → enter the address, the price and a status (Active, Pending or Sold) → Save. The listing appears in the table straight away. Use the Del button on a row to remove it.</div>
+            </div>
+            <div class="faq">
+                <div class="faq-header" onclick="toggleFAQ(this)">How do I get deals onto the pipeline board?</div>
+                <div class="faq-body">The Deals Pipeline board has five stages — New Lead, Contact Made, Negotiation, Under Contract, Closed. The file has no button for adding a deal, so deals arrive as data: click <strong>Export</strong> in the top bar to save <strong>broker_data.json</strong>, add your deals to the <strong>deals</strong> array in that file (each deal needs an id, a client, a value and a stage, and the stage must be new-lead, contact-made, negotiation, under-contract or closed), then click <strong>Import</strong> to load it back. Once a deal is on the board you can move it with the "Move…" dropdown on its card, or by dragging it into another column.</div>
             </div>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">How do I use the calculators?</div>
-                <div class="faq-body">Click "Calculators" in the navigation. Select a calculator, enter your numbers, and see instant results. The $39 purchase includes all 13 calculators.</div>
+                <div class="faq-body">The file has two calculators. In <strong>Real Estate mode</strong>, click <strong>Commission</strong> and set the sale price, the commission rate and the agent split — you get net-to-agent, a chart, and a saved history each time you press Save. Switch to <strong>Mortgage mode</strong> with the switch in the top bar and click <strong>Mortgage Calc</strong> for the payment and amortisation schedule. The Mortgage sidebar also has Rates, Pre-Qual and Lenders.</div>
             </div>
             <div class="faq">
-                <div class="faq-header" onclick="toggleFAQ(this)">How do I print a form?</div>
-                <div class="faq-body">Go to Forms → Select a form → Fill in the details → Click "Print" button → Your browser's print dialog will open. You can save as PDF or print directly.</div>
+                <div class="faq-header" onclick="toggleFAQ(this)">How do I print something?</div>
+                <div class="faq-body">The file does not contain a form library — the nine printable forms are free on our website (see the last section of this page). To print from the app itself, go to <strong>Tools</strong> in the sidebar and click <strong>Print Page</strong>; your browser's print dialog opens and you can print or save as PDF.</div>
             </div>
         </div>
-        
+
         <div class="category">
-            <h2>💰 Purchase & Refunds</h2>
+            <h2>💰 Purchase &amp; Refunds</h2>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">How do I get DealIQ Pro?</div>
                 <div class="faq-body">Buy it once on Gumroad — $39 → https://diverseinc.gumroad.com/l/askpn. It is a one-time purchase: you own the file, and there is no subscription.</div>
@@ -85,47 +95,67 @@
                 <div class="faq-body">Buy on Gumroad — $39 → https://diverseinc.gumroad.com/l/askpn. Payment is handled by Gumroad, which accepts all major credit cards (Visa, Mastercard, American Express).</div>
             </div>
         </div>
-        
+
         <div class="category">
-            <h2>🔧 Features & Tools</h2>
+            <h2>🔧 Features &amp; Tools</h2>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">What's included in the purchase?</div>
-                <div class="faq-body">Everything. The $39 purchase includes everything: CRM and pipeline, 23 AI generators, 13 calculators, 9 forms, goal tracking and reporting. There is no subscription and no paid tier — one purchase, everything included.</div>
+                <div class="faq-body">One self-contained HTML file of about 113 KB (115,704 bytes). Inside it: a CRM for contacts, properties and listings, a visual five-stage deal pipeline, 23 fill-in-the-blank copy templates, a Commission calculator, a Mortgage calculator, a CMA (comparative market analysis) tool, referrals, commission history, documents, a calendar, marketing campaigns, reports and analytics, a task board, dark mode and light mode, JSON import and export, and an onboarding walkthrough on first open. There is no subscription, no renewal and no account.</div>
             </div>
             <div class="faq">
-                <div class="faq-header" onclick="toggleFAQ(this)">How does the Deal Score work?</div>
-                <div class="faq-body">The Deal Score (1-100) analyzes profit margin, ROI, deal type, cash flow, and hold time. Scores 80+ are great deals, 60-79 are good, 40-59 are fair, below 40 are poor.</div>
+                <div class="faq-header" onclick="toggleFAQ(this)">Is the copy generated by AI?</div>
+                <div class="faq-body">No. The 23 templates are fill-in-the-blank copy — listing descriptions, agent scripts, follow-up sequences, market reports and outreach copy — that you complete yourself. Nothing is generated for you, the file makes no AI calls, and it keeps working with no internet connection.</div>
             </div>
             <div class="faq">
-                <div class="faq-header" onclick="toggleFAQ(this)">How do I export my data?</div>
-                <div class="faq-body">Go to My Deals → Click "Export All" to download a CSV file. You can also export individual deals as text files using the PDF button.</div>
+                <div class="faq-header" onclick="toggleFAQ(this)">Where is my data stored?</div>
+                <div class="faq-body">In your own browser, on your own device. Your records are kept in the browser's local storage, and the files you upload in Docs are kept in the browser's IndexedDB. Nothing you type is sent to us or to any server. If you clear your browser data you lose it, so use Export to keep a copy.</div>
+            </div>
+            <div class="faq">
+                <div class="faq-header" onclick="toggleFAQ(this)">How do I export or import my data?</div>
+                <div class="faq-body">Click <strong>Export</strong> in the top bar (or press Ctrl+E) to download every record as <strong>broker_data.json</strong>. Click <strong>Import</strong> next to it and choose a .json file to load it back in. Ctrl+Z undoes your last change and Ctrl+Y redoes it. The Tools page also has an Export Data button.</div>
+            </div>
+            <div class="faq">
+                <div class="faq-header" onclick="toggleFAQ(this)">How do I run a CMA?</div>
+                <div class="faq-body">In Real Estate mode, click <strong>CMA</strong> in the sidebar. Choose the subject property, then select the comparable properties to use — hold Ctrl (or Cmd on a Mac) to pick more than one — and click <strong>Run CMA</strong>. You get the subject, how many comparables you picked, the average comp price and a suggested list price.</div>
             </div>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">Can I use this on my phone?</div>
-                <div class="faq-body">Yes! DealIQ Pro is fully responsive and works on all devices. You can also install it as a mobile app from your browser's menu.</div>
+                <div class="faq-body">Yes. The app is responsive and works in any modern browser on a phone or tablet. The file also embeds a web-app manifest, so if you open the app from a web address you can add it to your home screen from your browser's menu.</div>
             </div>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">Can I add team members?</div>
-                <div class="faq-body">DealIQ Pro is a single-file app you run yourself, not a hosted multi-user SaaS — it is software you own, so your data stays yours.</div>
+                <div class="faq-body">The <strong>Team</strong> page lets you record team members, give each one a role and shows an activity log of what changed. The three roles — Admin, Agent and Assistant — are predefined and are not editable. It is not a hosted multi-user system: it is a single file running on your computer, so everyone who needs it uses their own copy and their own data stays in their own browser.</div>
+            </div>
+            <div class="faq">
+                <div class="faq-header" onclick="toggleFAQ(this)">What is the API &amp; Integrations page for?</div>
+                <div class="faq-body">It holds a key that is generated and stored only in your own browser — it is not a credential for any server. DealIQ Pro does not include a hosted API. Use Export and Import to move your data, and the Webhooks panel to record endpoints you want to keep track of.</div>
             </div>
         </div>
-        
+
         <div class="category">
-            <h2>📤 Outreach & Marketing</h2>
+            <h2>🎁 Free Tools on Our Site (not in the $39 file)</h2>
+            <div class="faq">
+                <div class="faq-header" onclick="toggleFAQ(this)">Where are the calculators, forms and outreach templates?</div>
+                <div class="faq-body">They are free web tools on our site — you do not need to buy anything to use them: a set of free calculators (Max Offer, BRRRR, Flip, Rental ROI, Cap Rate, Deal Score and more), a library of free printable forms (offer letters, inspection checklists, intake forms), a free buyer list you can export to CSV, free direct mail letter templates, and free SMS and email outreach templates. Open them at https://dealiq.diverseindustriesinc.com — none of them are part of the $39 download.</div>
+            </div>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">How do I use the Direct Mail templates?</div>
-                <div class="faq-body">Go to Direct Mail → Select a template type (Cold, Follow-Up, Probate, etc.) → Replace [bracketed] items with your info → Click "Copy" → Paste into your mail merge software.</div>
+                <div class="faq-body">Free on the site: open the Direct Mail page, pick a letter (Cold, Follow-Up, Probate, Pre-Foreclosure, Vacant or Postcard), replace the [bracketed] items with your details, then copy it into your mail merge software.</div>
             </div>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">How do I manage my buyer list?</div>
-                <div class="faq-body">Go to Buyer List → Click "+ Add Buyer" → Enter their contact info, type, and budget → Save. You can search, filter, and export your list anytime.</div>
+                <div class="faq-body">Free on the site: open the Buyer List page, click Add New Buyer, enter their contact details, type and budget, then save. You can search, filter and export your list to CSV.</div>
             </div>
             <div class="faq">
                 <div class="faq-header" onclick="toggleFAQ(this)">How do I send SMS/email templates?</div>
-                <div class="faq-body">Go to SMS & Email → Select a template → Copy the text → Paste into your messaging app. Replace [bracketed] items with the recipient's info.</div>
+                <div class="faq-body">Free on the site: open the SMS &amp; Email page, choose a template, replace the [bracketed] items with the recipient's details, copy the text and paste it into your own messaging app.</div>
+            </div>
+            <div class="faq">
+                <div class="faq-header" onclick="toggleFAQ(this)">How does the Deal Score work?</div>
+                <div class="faq-body">Free on the site: the Deal Score (1-100) analyser scores a deal out of profit margin, ROI, deal type, cash flow and hold time. 80+ is a Great Deal, 60-79 is a Good Deal, 40-59 is Fair, and under 40 is Poor.</div>
             </div>
         </div>
-        
+
         <div class="contact">
             <h3>Still need help?</h3>
             <p>Our support team is here to help.</p>
@@ -136,11 +166,11 @@
             </div>
         </div>
     </div>
-    
+
     <footer>
         <p>&copy; 2026 Diverse Industries Inc. All rights reserved.</p>
     </footer>
-    
+
     <script>
     function toggleFAQ(el){el.parentElement.classList.toggle('open');}
     function filterFAQs(){
