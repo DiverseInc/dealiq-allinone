@@ -195,7 +195,11 @@ async function submitEmail() {
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(calc)
     });
-    if (res.ok) {
+    // The endpoint answers HTTP 200 even when delivery failed, and its "ok"
+    // flag is always true. The ONLY honest success signal is email_sent:true.
+    let data = null;
+    try { data = await res.json(); } catch (parseErr) { data = null; }
+    if (res.ok && data && data.ok !== false && data.email_sent === true) {
       const box = document.getElementById('successMsg');
       box.classList.remove('error');
       box.textContent = '✓ Sent! Check your inbox in a moment.';

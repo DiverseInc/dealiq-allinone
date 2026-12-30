@@ -211,7 +211,7 @@
     <section class="lead-magnet">
         <div class="lead-magnet-inner">
             <h2>🎁 Free: 5 AI Listing Description Prompts</h2>
-            <p>Drop your email. We'll send you 5 prompts that write real estate listings in 60 seconds. Plus our weekly productivity tip.</p>
+            <p>Drop your email. We'll send you 5 prompts that write real estate listings in 60 seconds. Plus a short series of productivity tips by email.</p>
             <form id="leadForm" onsubmit="return submitLead(event)">
                 <input type="email" id="leadEmail" placeholder="you@example.com" required>
                 <button type="submit" class="btn btn-accent">Send Me the Prompts</button>
@@ -277,7 +277,12 @@
             const form=document.getElementById('leadForm');
             try{
                 const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-                if(res.ok){
+                // The endpoint answers HTTP 200 even when delivery failed, and its
+                // "ok" flag is always true. The ONLY honest success signal is
+                // email_sent:true in the response body.
+                let data=null;
+                try{ data=await res.json(); }catch(parseErr){ data=null; }
+                if(res.ok && data && data.ok!==false && data.email_sent===true){
                     box.classList.remove('lead-error');
                     box.textContent='✓ Sent! Check your inbox in 60 seconds.';
                     box.classList.add('show');
