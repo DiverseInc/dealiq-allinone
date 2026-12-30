@@ -293,8 +293,8 @@ function renderPage(hash){
     };
     main.innerHTML=(f[hash]||renderReDash)();
     if(hash==='realestate-deals')attachDealEvents();
-    if(hash==='realestate-commission')setTimeout(initCommissionGraph,50);
-    if(hash==='mortgage-calculator')setTimeout(updateMortgageCalc,50);
+    if(hash==='realestate-commission')setTimeout(()=>{initCommissionGraph();['comm-sale-price','comm-rate','comm-agent-split'].forEach(id=>document.getElementById(id)?.addEventListener('input',initCommissionGraph));},50);
+    if(hash==='mortgage-calculator')setTimeout(()=>{updateMortgageCalc();['mc-home-price','mc-down-payment','mc-term','mc-rate','mc-tax-rate','mc-insurance','mc-pmi','mc-hoa'].forEach(id=>document.getElementById(id)?.addEventListener('input',updateMortgageCalc));},50);
     if(hash==='documents')setTimeout(initDocumentEvents,50);
     attachPageEvents(hash);
     applyEmptyStates();
@@ -674,16 +674,19 @@ This estimate is based on recent sales of similar size and condition. Adjustment
     // ── RENTAL ROI ─────────────────
     document.getElementById('generate-roi-btn')?.addEventListener('click',()=>{
         const addr=document.getElementById('roi-address').value,price=parseFloat(document.getElementById('roi-price').value),rent=parseFloat(document.getElementById('roi-rent').value);
-        const annual=rent*12,roi=price?((annual/price)*100).toFixed(2):0,cashFlow=annual*0.6/12;
+        const hasPrice=Number.isFinite(price)&&price>0,hasRent=Number.isFinite(rent);
+        const annual=hasRent?rent*12:NaN,roi=hasPrice&&hasRent?((annual/price)*100).toFixed(2):'',cashFlow=hasRent?annual*0.6/12:NaN;
+        const money=v=>Number.isFinite(v)?'$'+v.toLocaleString():'$[enter amount]';
+        const rule=hasPrice&&hasRent?(rent>=price*0.01?'This property meets the 1% rule: rent is at or above 1% of the purchase price.':'This property does not meet the 1% rule: rent is below 1% of the purchase price.'):'Enter a purchase price and monthly rent to check the 1% rule.';
         document.getElementById('roi-output').innerHTML=`
 <strong>Rental ROI Analysis – ${addr}</strong><br><br>
-<b>Purchase Price:</b> $${price.toLocaleString()}<br>
-<b>Monthly Rent:</b> $${rent}<br>
-<b>Annual Gross Income:</b> $${annual.toLocaleString()}<br>
-<b>Gross ROI:</b> ${roi}%<br>
-<b>Estimated Cash Flow (after 40% expenses):</b> $${cashFlow.toFixed(0)}/mo<br><br>
-This property meets the 1% rule: rent ≥ 1% of purchase price.<br>
-Recommend moving forward with inspection and financing.`;
+<b>Purchase Price:</b> ${money(price)}<br>
+<b>Monthly Rent:</b> ${money(rent)}<br>
+<b>Annual Gross Income:</b> ${money(annual)}<br>
+<b>Gross ROI:</b> ${roi===''?'—':roi+'%'}<br>
+<b>Estimated Cash Flow (after 40% expenses):</b> ${money(cashFlow)}/mo<br><br>
+${rule}<br>
+${hasPrice&&hasRent?'Recommend moving forward with inspection and financing.':''}`;
         addCopyBtn('roi-output');
     });
 
@@ -1373,7 +1376,7 @@ function renderHelp(){
             <p><strong>Q: Is my data secure?</strong><br>A: Yes! All data is stored locally in your browser. Nothing is sent to our servers.</p>
             <p><strong>Q: Can I export my data?</strong><br>A: Yes! Click the Export button in the top bar to download all your data as JSON.</p>
             <p><strong>Q: How do I add team members?</strong><br>A: Go to Team in the sidebar. There are no seat limits.</p>
-            <p><strong>Q: What do I get?</strong><br>A: The whole app in one self-contained HTML file of about 112 KB. Save it, open it in any modern browser, and it works offline. No account, no subscription, no renewal.</p>
+            <p><strong>Q: What do I get?</strong><br>A: The whole app in one self-contained HTML file of about 113 KB. Save it, open it in any modern browser, and it works offline. No account, no subscription, no renewal.</p>
             <p><strong>Q: Can I use this on mobile?</strong><br>A: Yes! The app is fully responsive and works on all devices.</p>
         </div>
     </div>`;
