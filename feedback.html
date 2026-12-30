@@ -119,12 +119,18 @@
         return lines.join('\n');
     }
     function submitFeedback(){
-        const text=buildFeedbackText();
         const hint=document.getElementById('fbCopyHint');
         const preview=document.getElementById('fbPreview');
         const prefill=document.getElementById('fbMailtoPrefill');
+        // buildFeedbackText() and encodeURIComponent() can each throw (a field
+        // that cannot be read, or a lone surrogate). Neither may take the email
+        // path away from the visitor, so they are guarded separately.
+        let text='DealIQ Pro feedback';
+        try{ text=buildFeedbackText(); }catch(err){ /* keep the placeholder text */ }
         preview.value=text;
-        prefill.href='mailto:support@diverseinc.net?subject=DealIQ%20feedback&body='+encodeURIComponent(text);
+        let href='mailto:support@diverseinc.net?subject=DealIQ%20feedback';
+        try{ href+='&body='+encodeURIComponent(text); }catch(err){ /* keep the subject-only link */ }
+        prefill.href=href;
         document.getElementById('feedbackForm').style.display='none';
         document.getElementById('successMsg').style.display='block';
         const copied=(ok)=>{
