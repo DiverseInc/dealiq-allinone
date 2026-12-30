@@ -39,24 +39,30 @@
     <div class="container">
         <div class="icon">📬</div>
         <h1>Free <span>AI Listing Prompts</span></h1>
-        <p class="subtitle">5 AI prompts that write real estate listing descriptions in 60 seconds. Ask for them by email and we will send them to you.</p>
+        <p class="subtitle">5 AI prompts that write real estate listing descriptions in 60 seconds. We email them to you.</p>
         
         <div class="form" id="newsletterForm">
             <div class="input-group">
                 <input type="email" id="email" placeholder="Enter your email address" required>
-                <button class="btn btn-primary" onclick="requestPrompts()">Request the Prompts</button>
+                <button class="btn btn-primary" id="requestBtn" onclick="requestPrompts()">Send Me the Prompts</button>
             </div>
-            <p style="font-size:12px;color:var(--muted);margin-top:8px">This button opens your own email app addressed to support@diverseinc.net &mdash; nothing is sent automatically from this page. No spam. We respect your privacy.</p>
-            <p style="font-size:13px;color:var(--muted);margin-top:12px">Prefer to type it yourself? Email <a href="mailto:support@diverseinc.net?subject=DealIQ%20AI%20listing%20prompts" style="color:var(--teal);font-weight:600">support@diverseinc.net</a> and ask for the 5 AI listing description prompts.</p>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px">One email with all 5 prompts. No spam. We respect your privacy.</p>
+            <p style="font-size:13px;color:var(--muted);margin-top:12px">Didn't arrive? Email <a href="mailto:support@diverseinc.net?subject=DealIQ%20AI%20listing%20prompts" style="color:var(--teal);font-weight:600">support@diverseinc.net</a> and we will resend them.</p>
         </div>
         
-        <div class="success" id="promptsPanel" style="display:block">
-            <div class="icon">✉</div>
-            <h2>Get the prompts by email</h2>
-            <p style="color:var(--muted);margin:16px 0">This page cannot email you on its own, and we do not send a newsletter. To get the 5 AI listing description prompts, send us a short email and we will reply with all 5.</p>
-            <a class="btn btn-primary" href="mailto:support@diverseinc.net?subject=DealIQ%20AI%20listing%20prompts" style="display:inline-block;text-decoration:none">Email support@diverseinc.net</a>
-            <p style="font-size:13px;color:var(--muted);margin:16px 0 0">Subject: DealIQ AI listing prompts. Include the address you want them sent to.</p>
-            <p style="margin:16px 0 0"><a href="landing.html" style="color:var(--teal);font-weight:600">← Back to DealIQ Pro</a></p>
+        <div class="success" id="successMsg">
+            <div class="icon">🎉</div>
+            <h2>Sent!</h2>
+            <p style="color:var(--muted);margin:16px 0">Your 5 AI listing description prompts are on their way &mdash; check your inbox in 60 seconds.</p>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 16px">Nothing arrived? Email <a href="mailto:support@diverseinc.net?subject=DealIQ%20AI%20listing%20prompts" style="color:var(--teal);font-weight:600">support@diverseinc.net</a> and we will resend them.</p>
+            <a href="landing.html" style="color:var(--teal);font-weight:600">← Back to DealIQ Pro</a>
+        </div>
+        
+        <div class="success" id="errorMsg">
+            <div class="icon">⚠</div>
+            <h2>We could not send the prompts</h2>
+            <p style="color:var(--muted);margin:16px 0">The request did not complete, so no email was sent. Please try again, or <a href="mailto:support@diverseinc.net?subject=DealIQ%20AI%20listing%20prompts" style="color:var(--teal);font-weight:600">email support@diverseinc.net</a> and we will send the 5 AI listing description prompts to you.</p>
+            <a href="landing.html" style="color:var(--teal);font-weight:600">← Back to DealIQ Pro</a>
         </div>
         
         <div class="benefits">
@@ -107,16 +113,36 @@
     </footer>
     
     <script>
-    // There is no newsletter, no mailing list and no server endpoint on this
-    // host, so nothing can be sent automatically from this page. The only
-    // honest delivery path is the visitor's own email client: we open a
-    // prefilled email to support@diverseinc.net and the visitor sends it.
-    function requestPrompts(){
+    // /api/leads answers HTTP 200 even when the email delivery failed, and its
+    // "ok" flag is always true. The ONLY honest success signal is
+    // email_sent:true in the response body, so a success message is shown
+    // only when that is true -- otherwise the visitor gets the email link.
+    async function requestPrompts(){
         const email=document.getElementById('email').value.trim();
         if(!email||!email.includes('@')){alert('Please enter a valid email.');return;}
-        const subject='DealIQ AI listing prompts';
-        const body='Please send the 5 AI listing description prompts to '+email+'.\n\nThank you.';
-        window.location.href='mailto:support@diverseinc.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+        const payload={email,source:'newsletter-lead-magnet',ts:Date.now()};
+        const btn=document.getElementById('requestBtn');
+        const form=document.getElementById('newsletterForm');
+        const success=document.getElementById('successMsg');
+        const error=document.getElementById('errorMsg');
+        btn.disabled=true;
+        btn.textContent='Sending...';
+        try{
+            const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+            let data=null;
+            try{ data=await res.json(); }catch(parseErr){ data=null; }
+            if(res.ok && data && data.ok!==false && data.email_sent===true){
+                form.style.display='none';
+                success.style.display='block';
+            }else{
+                error.style.display='block';
+            }
+        }catch(err){
+            error.style.display='block';
+        }finally{
+            btn.disabled=false;
+            btn.textContent='Send Me the Prompts';
+        }
     }
     function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dealiq_dark',document.body.classList.contains('dark'));}
     if(localStorage.getItem('dealiq_dark')==='true')document.body.classList.add('dark');
