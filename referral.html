@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Referral Program — DealIQ Pro</title>
+    <title>Refer a Colleague — DealIQ Pro</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A1628'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23C8963E'%3EDQ%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -17,37 +17,32 @@
         .toggle-btn{background:var(--card);border:1px solid var(--border);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:14px;color:var(--text)}
         .hero{text-align:center;margin-bottom:40px}
         .hero .icon{font-size:64px;margin-bottom:16px}
-        .hero p{color:var(--muted);font-size:18px;max-width:500px;margin:0 auto}
+        .hero p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto}
         .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:40px 0}
         .step{text-align:center;padding:24px}
         .step .num{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
         .step h3{margin-bottom:8px}
         .step p{color:var(--muted);font-size:14px}
-        .rewards{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:32px;margin:40px 0}
-        .rewards h2{margin-bottom:16px}
-        .reward-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-        .reward{padding:16px;border:1px solid var(--border);border-radius:8px}
-        .reward .amount{font-size:24px;font-weight:800;color:var(--gold)}
-        .reward .desc{font-size:14px;color:var(--muted);margin-top:4px}
+        .facts{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:32px;margin:40px 0}
+        .facts h2{margin-bottom:16px}
+        .facts ul{list-style:none;text-align:left}
+        .facts li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid var(--border);color:var(--muted);font-size:15px}
+        .facts li:last-child{border-bottom:0}
+        .facts li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:800}
         .share-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin:40px 0}
         .share-box h3{margin-bottom:16px}
         .share-link{display:flex;gap:8px}
         .share-link input{flex:1;padding:12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--bg);color:var(--text)}
         .btn{padding:12px 24px;border:none;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s}
-        .btn-primary{background:var(--navy);color:#fff}
         .btn-accent{background:var(--gold);color:#fff}
-        .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0}
-        .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center}
-        .stat .value{font-size:28px;font-weight:800;color:var(--teal)}
-        .stat .label{font-size:12px;color:var(--muted);margin-top:4px}
         footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px;border-top:1px solid var(--border);margin-top:60px}
-        @media(max-width:768px){.steps,.reward-grid,.stats{grid-template-columns:1fr}}
+        @media(max-width:768px){.steps{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
     <div class="container">
         <div class="topbar">
-            <h1>🎁 Referral Program</h1>
+            <h1>🤝 Refer a Colleague</h1>
             <div style="display:flex;gap:8px">
                 <button class="toggle-btn" onclick="toggleDark()">🌙</button>
                 <a href="landing.html" class="toggle-btn" style="text-decoration:none">← Back</a>
@@ -56,72 +51,46 @@
         
         <div class="hero">
             <div class="icon">🤝</div>
-            <h2>Give $20, Get $20</h2>
-            <p>Refer friends to DealIQ Pro and you both get $20 off your next month.</p>
+            <h2>Share DealIQ Pro</h2>
+            <p>DealIQ Pro is a one-time $39 purchase. If a colleague wants it, send them the link. There is no referral programme: nothing is tracked, and there is no cash reward, discount code or free month for you or for them.</p>
         </div>
         
         <div class="steps">
             <div class="step">
                 <div class="num">1</div>
                 <h3>Share Your Link</h3>
-                <p>Copy your unique referral link and share it with friends.</p>
+                <p>Copy the link below and send it to a colleague.</p>
             </div>
             <div class="step">
                 <div class="num">2</div>
-                <h3>They Sign Up</h3>
-                <p>Your friend signs up for a Pro plan using your link.</p>
+                <h3>They Decide</h3>
+                <p>They look at the product and buy it themselves on Gumroad if it suits them.</p>
             </div>
             <div class="step">
                 <div class="num">3</div>
-                <h3>You Both Save</h3>
-                <p>You both get $20 off when they become a paying customer.</p>
+                <h3>No Codes, No Tracking</h3>
+                <p>There is no referral code to attach and no referral dashboard to check.</p>
             </div>
         </div>
         
-        <div class="rewards">
-            <h2>🏆 Reward Tiers</h2>
-            <div class="reward-grid">
-                <div class="reward">
-                    <div class="amount">1 Referral</div>
-                    <div class="desc">$20 off for you and your friend</div>
-                </div>
-                <div class="reward">
-                    <div class="amount">5 Referrals</div>
-                    <div class="desc">1 month free + exclusive swag</div>
-                </div>
-                <div class="reward">
-                    <div class="amount">10 Referrals</div>
-                    <div class="desc">3 months free + lifetime discount</div>
-                </div>
-                <div class="reward">
-                    <div class="amount">25+ Referrals</div>
-                    <div class="desc">Free Pro plan forever + revenue share</div>
-                </div>
-            </div>
+        <div class="facts">
+            <h2>What is actually true</h2>
+            <ul>
+                <li>DealIQ Pro costs $39 once — you own the file, there is no subscription and no renewal</li>
+                <li>Every purchase includes the same thing: one single 115 KB HTML file (117,361 bytes) with the CRM, a five-stage deal pipeline, 23 fill-in-the-blank copy templates, a Commission and a Mortgage calculator, a CMA tool, documents, a calendar, marketing campaigns and reports</li>
+                <li>There is no free tier, no paid tier and no promo code</li>
+                <li>Refunds are available within 30 days of purchase</li>
+                <li>Questions or refunds: support@diverseinc.net</li>
+            </ul>
         </div>
         
         <div class="share-box">
-            <h3>📤 Your Referral Link</h3>
+            <h3>📤 The Link</h3>
             <div class="share-link">
-                <input type="text" id="refLink" value="https://dealiq.diverseindustriesinc.com/app?ref=YOURCODE" readonly>
+                <input type="text" id="refLink" value="https://dealiq.diverseindustriesinc.com/" readonly>
                 <button class="btn btn-accent" onclick="copyLink()">📋 Copy</button>
             </div>
-            <p style="font-size:12px;color:var(--muted);margin-top:8px">Share this link with friends. They'll get $20 off their first month.</p>
-        </div>
-        
-        <div class="stats">
-            <div class="stat">
-                <div class="value" id="totalReferrals">0</div>
-                <div class="label">Your Referrals</div>
-            </div>
-            <div class="stat">
-                <div class="value" id="totalEarned">$0</div>
-                <div class="label">Total Earned</div>
-            </div>
-            <div class="stat">
-                <div class="value" id="nextReward">$20</div>
-                <div class="label">Next Reward</div>
-            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px">This is a plain link. No referral code is attached and nothing about who sent it is recorded.</p>
         </div>
     </div>
     
