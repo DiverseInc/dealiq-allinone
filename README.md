@@ -69,9 +69,9 @@
 
 | Plan | Price | Features |
 |------|-------|----------|
-| **DealIQ Pro** | $39 one-time | Everything: CRM, pipeline, 23 AI generators, 13 calculators, 9 forms, goal tracking and reporting |
+| **DealIQ Pro** | $39 one-time | Everything: CRM, pipeline, 23 copy templates, 2 calculators, document storage, campaigns and reporting |
 
-Sold on Gumroad: https://diverseinc.gumroad.com/l/askpn — one-time purchase, you own the file, no subscription and no limits.
+Sold on Gumroad: https://diverseinc.gumroad.com/l/askpn — one-time purchase, you own the file, no subscription and no renewal.
 
 ## 🛠️ Tech Stack
 
