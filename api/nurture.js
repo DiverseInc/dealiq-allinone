@@ -123,7 +123,7 @@ const SEQUENCE = [
 '\n' +
 'Nothing was charged. Nothing auto-started. There is no subscription.\n' +
 '\n' +
-'DealIQ Pro is a $39 one-time purchase and it includes full CRM, 23 AI generators, 13 calculators, 9 forms.\n' +
+'DealIQ Pro is a $39 one-time purchase and it includes full CRM, 23 copy templates, a commission and a mortgage calculator, a calendar, documents, campaigns and referrals.\n' +
 '\n' +
 '  https://dealiq.diverseindustriesinc.com/landing\n' +
 '\n' +
