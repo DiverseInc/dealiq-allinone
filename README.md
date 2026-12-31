@@ -155,7 +155,7 @@ dealiq-allinone/
 
 1. **One-time sales** (Primary)
    - $39 one-time payment on Gumroad
-   - No subscription, no tiers, no usage limits
+   - No subscription, no renewal, no paid tiers
 
 2. **Affiliate Marketing**
    - Real estate tools
